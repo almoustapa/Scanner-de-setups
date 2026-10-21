@@ -1,1 +1,47 @@
-{}
+{
+ "d1": {
+  "EUR/USD": {
+   "date": "2026-10-21",
+   "direction": "baissier"
+  },
+  "GBP/USD": {
+   "date": "2026-10-21",
+   "direction": "neutre"
+  },
+  "USD/JPY": {
+   "date": "2026-10-21",
+   "direction": "haussier"
+  },
+  "AUD/USD": {
+   "date": "2026-10-21",
+   "direction": "neutre"
+  },
+  "NZD/USD": {
+   "date": "2026-10-21",
+   "direction": "neutre"
+  },
+  "USD/CAD": {
+   "date": "2026-10-21",
+   "direction": "neutre"
+  },
+  "USD/CHF": {
+   "date": "2026-10-21",
+   "direction": "neutre"
+  },
+  "EUR/GBP": {
+   "date": "2026-10-21",
+   "direction": "baissier"
+  },
+  "EUR/JPY": {
+   "date": "2026-10-21",
+   "direction": "neutre"
+  },
+  "GBP/JPY": {
+   "date": "2026-10-21",
+   "direction": "haussier"
+  }
+ },
+ "setups": {},
+ "h1_hour": "2026-10-21T23",
+ "sent": []
+}
