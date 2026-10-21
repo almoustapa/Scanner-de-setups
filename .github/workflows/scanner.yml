@@ -1,0 +1,48 @@
+# À placer dans le dépôt sous : .github/workflows/scanner.yml
+name: scanner
+
+on:
+  schedule:
+    # toutes les 15 minutes, du lundi au vendredi (heure UTC), décalé pour éviter l'heure pile
+    - cron: '2,17,32,47 * * * 1-5'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Envoyer seulement un message de test Telegram"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scanner
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - run: pip install -r requirements.txt
+
+      - name: Lancer le scanner
+        run: python scanner.py ${{ inputs.test && '--test' || '' }}
+        env:
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+      - name: Sauvegarder l'état
+        run: |
+          git config user.name "scanner-bot"
+          git config user.email "scanner-bot@users.noreply.github.com"
+          git add state.json
+          git diff --cached --quiet || (git commit -m "mise à jour de l'état" && git push)
