@@ -229,6 +229,9 @@ def main():
 
     now = pd.Timestamp.now(tz="UTC")
     state = load_state()
+    force = "--force" in sys.argv
+    if force:  # analyse complète immédiate : on ignore ce qui a déjà été fait aujourd'hui
+        state["d1"], state["h1_hour"], state["summary_date"] = {}, "", ""
     api = Api(os.environ["TWELVEDATA_API_KEY"])
 
     # 1) D1 : une fois par jour
@@ -309,7 +312,7 @@ def main():
                    f"(Détails dans l'onglet Actions de GitHub.)")
 
     # 5) Résumé quotidien : preuve que le scanner tourne, même sans alerte
-    if state.get("summary_date") != today and now.hour >= 6 and state["d1"]:
+    if state.get("summary_date") != today and (now.hour >= 6 or force) and state["d1"]:
         state["summary_date"] = today
         icons = {"baissier": "🔴 baissier", "haussier": "🟢 haussier", "neutre": "⚪ neutre"}
         lines = [f"{label(p)} : {icons.get(state['d1'].get(p, {}).get('direction', 'neutre'))}"
