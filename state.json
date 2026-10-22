@@ -48,12 +48,20 @@
    "zone_bot": 0.838,
    "break_time": "2026-10-22T07:00:00+00:00",
    "retest": true
+  },
+  "EUR/USD": {
+   "direction": "baissier",
+   "zone_top": 1.12551,
+   "zone_bot": 1.12271,
+   "break_time": "2026-10-22T09:00:00+00:00",
+   "retest": false
   }
  },
- "h1_hour": "2026-10-22T09",
+ "h1_hour": "2026-10-22T10",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
-  "rt|EUR/GBP|2026-10-22T07:00:00+00:00"
+  "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
+  "cfg|EUR/USD|2026-10-22T09:00:00+00:00"
  ],
  "summary_date": "2026-10-22"
 }
