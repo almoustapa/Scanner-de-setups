@@ -44,10 +44,10 @@
  "setups": {
   "EUR/GBP": {
    "direction": "baissier",
-   "zone_top": 0.83957,
-   "zone_bot": 0.838,
-   "break_time": "2026-10-22T07:00:00+00:00",
-   "retest": true
+   "zone_top": 0.83968,
+   "zone_bot": 0.83714,
+   "break_time": "2026-10-22T13:00:00+00:00",
+   "retest": false
   },
   "EUR/USD": {
    "direction": "baissier",
@@ -57,14 +57,15 @@
    "retest": true
   }
  },
- "h1_hour": "2026-10-22T13",
+ "h1_hour": "2026-10-22T14",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
   "cfg|EUR/USD|2026-10-22T09:00:00+00:00",
   "rt|EUR/USD|2026-10-22T09:00:00+00:00",
   "cfg|EUR/USD|2026-10-22T11:00:00+00:00",
-  "rt|EUR/USD|2026-10-22T11:00:00+00:00"
+  "rt|EUR/USD|2026-10-22T11:00:00+00:00",
+  "cfg|EUR/GBP|2026-10-22T13:00:00+00:00"
  ],
  "summary_date": "2026-10-22"
 }
