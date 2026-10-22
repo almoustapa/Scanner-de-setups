@@ -1,4 +1,3 @@
-# À placer dans le dépôt sous : .github/workflows/scanner.yml
 name: scanner
 
 on:
@@ -9,6 +8,10 @@ on:
     inputs:
       test:
         description: "Envoyer seulement un message de test Telegram"
+        type: boolean
+        default: false
+      force:
+        description: "Forcer une analyse complète maintenant (D1, H1, résumé)"
         type: boolean
         default: false
 
@@ -34,7 +37,7 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Lancer le scanner
-        run: python scanner.py ${{ inputs.test && '--test' || '' }}
+        run: python scanner.py ${{ inputs.test && '--test' || '' }} ${{ inputs.force && '--force' || '' }}
         env:
           TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -45,7 +48,4 @@ jobs:
           git config user.name "scanner-bot"
           git config user.email "scanner-bot@users.noreply.github.com"
           git add state.json
-          git diff --cached --quiet && exit 0
-          git commit -m "mise à jour de l'état"
-          git pull --rebase origin main
-          git push origin main
+          git diff --cached --quiet || (git commit -m "mise à jour de l'état" && git push)
