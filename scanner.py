@@ -45,6 +45,7 @@ class Api:
     def __init__(self, key):
         self.key = key
         self.calls = 0
+        self.errors = []
 
     def candles(self, pair, interval, size):
         if self.calls >= MAX_CALLS_PER_RUN:
@@ -240,6 +241,7 @@ def main():
             df = closed_only(api.candles(pair, "1day", 120), 1440, now)
             state["d1"][pair] = {"date": today, "direction": d1_direction(df, PARAMS["pivot_n"])}
         except Exception as e:  # noqa: BLE001
+            api.errors.append(f"D1 {pair} : {e}")
             print("D1 :", e)
 
     # 2) H1 : une fois par heure
@@ -255,6 +257,7 @@ def main():
                 df = add_indicators(df, PARAMS["sma"])
                 setup = find_accumulation_break(df, direction, PARAMS)
             except Exception as e:  # noqa: BLE001
+                api.errors.append(f"H1 {pair} : {e}")
                 print("H1 :", e)
                 continue
             if not setup:
@@ -283,6 +286,7 @@ def main():
         try:
             df = closed_only(api.candles(pair, "15min", 120), 15, now)
         except Exception as e:  # noqa: BLE001
+            api.errors.append(f"M15 {pair} : {e}")
             print("M15 :", e)
             continue
         if confirm_m15(df, s["direction"], s["zone_top"], s["zone_bot"], PARAMS):
@@ -294,6 +298,25 @@ def main():
                 notify(f"✅ CONFIRMATION : {label(pair)} ({side(s['direction'])})\n"
                        f"Englobante {kind} en M15 sur la zone ({loc(t)}, heure du Niger).\n"
                        f"→ Vérifie ta checklist complète avant d'entrer.")
+
+    # 4) Alerte d'erreur de données (une fois par jour au maximum)
+    if api.errors:
+        k = f"err|{today}"
+        if k not in state["sent"]:
+            state["sent"].append(k)
+            notify(f"⚠️ PROBLÈME DE DONNÉES : {len(api.errors)} erreur(s) sur ce passage.\n"
+                   f"Première erreur : {api.errors[0]}\n"
+                   f"(Détails dans l'onglet Actions de GitHub.)")
+
+    # 5) Résumé quotidien : preuve que le scanner tourne, même sans alerte
+    if state.get("summary_date") != today and now.hour >= 6 and state["d1"]:
+        state["summary_date"] = today
+        icons = {"baissier": "🔴 baissier", "haussier": "🟢 haussier", "neutre": "⚪ neutre"}
+        lines = [f"{label(p)} : {icons.get(state['d1'].get(p, {}).get('direction', 'neutre'))}"
+                 + (" (configuration active)" if p in state["setups"] else "")
+                 for p in PAIRS if p in state["d1"]]
+        notify("📋 RÉSUMÉ DU JOUR (direction D1)\n" + "\n".join(lines) +
+               f"\nConfigurations actives : {len(state['setups'])}")
 
     save_state(state)
 
