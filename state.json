@@ -49,13 +49,6 @@
    "break_time": "2026-10-29T20:00:00+00:00",
    "retest": false
   },
-  "GBP/JPY": {
-   "direction": "haussier",
-   "zone_top": 210.69939,
-   "zone_bot": 209.79292,
-   "break_time": "2026-10-29T14:00:00+00:00",
-   "retest": true
-  },
   "USD/JPY": {
    "direction": "baissier",
    "zone_top": 158.11773,
@@ -66,12 +59,19 @@
   "EUR/JPY": {
    "direction": "baissier",
    "zone_top": 176.60175,
-   "zone_bot": 175.93723,
-   "break_time": "2026-10-30T11:00:00+00:00",
-   "retest": true
+   "zone_bot": 175.45627,
+   "break_time": "2026-10-30T13:00:00+00:00",
+   "retest": false
+  },
+  "EUR/USD": {
+   "direction": "baissier",
+   "zone_top": 1.12057,
+   "zone_bot": 1.11722,
+   "break_time": "2026-10-30T13:00:00+00:00",
+   "retest": false
   }
  },
- "h1_hour": "2026-10-30T13",
+ "h1_hour": "2026-10-30T14",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
@@ -139,7 +139,10 @@
   "cfg|USD/JPY|2026-10-30T11:00:00+00:00",
   "cfg|EUR/JPY|2026-10-30T11:00:00+00:00",
   "rt|USD/JPY|2026-10-30T11:00:00+00:00",
-  "rt|EUR/JPY|2026-10-30T11:00:00+00:00"
+  "rt|EUR/JPY|2026-10-30T11:00:00+00:00",
+  "cfg|EUR/USD|2026-10-30T13:00:00+00:00",
+  "cfg|EUR/JPY|2026-10-30T13:00:00+00:00",
+  "cf|USD/CHF|2026-10-30T14:30:00+00:00"
  ],
  "summary_date": "2026-10-30"
 }
