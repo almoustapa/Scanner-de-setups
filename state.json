@@ -48,23 +48,9 @@
    "zone_bot": 157.14191,
    "break_time": "2026-10-30T11:00:00+00:00",
    "retest": true
-  },
-  "EUR/JPY": {
-   "direction": "baissier",
-   "zone_top": 176.60175,
-   "zone_bot": 175.45627,
-   "break_time": "2026-10-30T13:00:00+00:00",
-   "retest": true
-  },
-  "EUR/USD": {
-   "direction": "baissier",
-   "zone_top": 1.12057,
-   "zone_bot": 1.11722,
-   "break_time": "2026-10-30T13:00:00+00:00",
-   "retest": true
   }
  },
- "h1_hour": "2026-10-30T21",
+ "h1_hour": "2026-10-30T22",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
