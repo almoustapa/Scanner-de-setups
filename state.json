@@ -1,63 +1,48 @@
 {
  "d1": {
   "EUR/USD": {
-   "date": "2026-10-31",
+   "date": "2026-11-02",
    "direction": "baissier"
   },
   "GBP/USD": {
-   "date": "2026-10-31",
-   "direction": "neutre"
+   "date": "2026-11-02",
+   "direction": "haussier"
   },
   "USD/JPY": {
-   "date": "2026-10-31",
+   "date": "2026-11-02",
    "direction": "baissier"
   },
   "AUD/USD": {
-   "date": "2026-10-31",
+   "date": "2026-11-02",
    "direction": "haussier"
   },
   "NZD/USD": {
-   "date": "2026-10-31",
-   "direction": "baissier"
+   "date": "2026-11-02",
+   "direction": "neutre"
   },
   "USD/CAD": {
-   "date": "2026-10-31",
+   "date": "2026-11-02",
    "direction": "baissier"
   },
   "USD/CHF": {
-   "date": "2026-10-31",
-   "direction": "baissier"
+   "date": "2026-11-02",
+   "direction": "neutre"
   },
   "EUR/GBP": {
-   "date": "2026-10-31",
+   "date": "2026-11-02",
    "direction": "baissier"
   },
   "EUR/JPY": {
-   "date": "2026-10-31",
+   "date": "2026-11-02",
    "direction": "baissier"
   },
   "GBP/JPY": {
-   "date": "2026-10-31",
+   "date": "2026-11-02",
    "direction": "haussier"
   }
  },
- "setups": {
-  "USD/JPY": {
-   "direction": "baissier",
-   "zone_top": 158.11773,
-   "zone_bot": 157.14191,
-   "break_time": "2026-10-30T11:00:00+00:00",
-   "retest": true
-  },
-  "USD/CAD": {
-   "direction": "baissier",
-   "zone_top": 1.39944,
-   "zone_bot": 1.39418,
-   "break_time": "2026-10-30T22:00:00+00:00",
-   "retest": true
-  }
- },
- "h1_hour": "2026-10-31T00",
+ "setups": {},
+ "h1_hour": "2026-11-02T00",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
