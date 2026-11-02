@@ -41,8 +41,16 @@
    "direction": "haussier"
   }
  },
- "setups": {},
- "h1_hour": "2026-11-02T07",
+ "setups": {
+  "GBP/USD": {
+   "direction": "haussier",
+   "zone_top": 1.34055,
+   "zone_bot": 1.33792,
+   "break_time": "2026-11-02T07:00:00+00:00",
+   "retest": false
+  }
+ },
+ "h1_hour": "2026-11-02T08",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
@@ -118,7 +126,8 @@
   "rt|EUR/JPY|2026-10-30T13:00:00+00:00",
   "rt|EUR/USD|2026-10-30T13:00:00+00:00",
   "cfg|USD/CAD|2026-10-30T22:00:00+00:00",
-  "rt|USD/CAD|2026-10-30T22:00:00+00:00"
+  "rt|USD/CAD|2026-10-30T22:00:00+00:00",
+  "cfg|GBP/USD|2026-11-02T07:00:00+00:00"
  ],
  "summary_date": "2026-11-02"
 }
