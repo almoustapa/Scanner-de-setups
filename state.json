@@ -41,8 +41,23 @@
    "direction": "haussier"
   }
  },
- "setups": {},
- "h1_hour": "2026-11-09T00",
+ "setups": {
+  "GBP/USD": {
+   "direction": "haussier",
+   "zone_top": 1.33675,
+   "zone_bot": 1.33377,
+   "break_time": "2026-11-09T01:00:00+00:00",
+   "retest": false
+  },
+  "AUD/USD": {
+   "direction": "haussier",
+   "zone_top": 0.68781,
+   "zone_bot": 0.68577,
+   "break_time": "2026-11-09T00:00:00+00:00",
+   "retest": false
+  }
+ },
+ "h1_hour": "2026-11-09T02",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
@@ -152,7 +167,9 @@
   "rt|GBP/JPY|2026-11-05T12:00:00+00:00",
   "cfg|EUR/JPY|2026-11-05T14:00:00+00:00",
   "cfg|EUR/USD|2026-11-06T06:00:00+00:00",
-  "rt|EUR/USD|2026-11-06T06:00:00+00:00"
+  "rt|EUR/USD|2026-11-06T06:00:00+00:00",
+  "cfg|GBP/USD|2026-11-09T01:00:00+00:00",
+  "cfg|AUD/USD|2026-11-09T00:00:00+00:00"
  ],
  "summary_date": "2026-11-06"
 }
