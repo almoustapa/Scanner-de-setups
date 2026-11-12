@@ -41,16 +41,8 @@
    "direction": "haussier"
   }
  },
- "setups": {
-  "USD/JPY": {
-   "direction": "haussier",
-   "zone_top": 159.20059,
-   "zone_bot": 158.71116,
-   "break_time": "2026-11-11T13:00:00+00:00",
-   "retest": false
-  }
- },
- "h1_hour": "2026-11-12T12",
+ "setups": {},
+ "h1_hour": "2026-11-12T14",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
