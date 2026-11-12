@@ -1,43 +1,43 @@
 {
  "d1": {
   "EUR/USD": {
-   "date": "2026-11-11",
+   "date": "2026-11-12",
    "direction": "haussier"
   },
   "GBP/USD": {
-   "date": "2026-11-11",
+   "date": "2026-11-12",
    "direction": "haussier"
   },
   "USD/JPY": {
-   "date": "2026-11-11",
+   "date": "2026-11-12",
    "direction": "haussier"
   },
   "AUD/USD": {
-   "date": "2026-11-11",
+   "date": "2026-11-12",
    "direction": "neutre"
   },
   "NZD/USD": {
-   "date": "2026-11-11",
-   "direction": "neutre"
+   "date": "2026-11-12",
+   "direction": "baissier"
   },
   "USD/CAD": {
-   "date": "2026-11-11",
+   "date": "2026-11-12",
    "direction": "neutre"
   },
   "USD/CHF": {
-   "date": "2026-11-11",
+   "date": "2026-11-12",
    "direction": "neutre"
   },
   "EUR/GBP": {
-   "date": "2026-11-11",
+   "date": "2026-11-12",
    "direction": "haussier"
   },
   "EUR/JPY": {
-   "date": "2026-11-11",
+   "date": "2026-11-12",
    "direction": "neutre"
   },
   "GBP/JPY": {
-   "date": "2026-11-11",
+   "date": "2026-11-12",
    "direction": "haussier"
   }
  },
@@ -48,9 +48,16 @@
    "zone_bot": 158.71116,
    "break_time": "2026-11-11T13:00:00+00:00",
    "retest": false
+  },
+  "NZD/USD": {
+   "direction": "baissier",
+   "zone_top": 0.56142,
+   "zone_bot": 0.55919,
+   "break_time": "2026-11-11T09:00:00+00:00",
+   "retest": true
   }
  },
- "h1_hour": "2026-11-11T23",
+ "h1_hour": "2026-11-12T00",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
@@ -189,7 +196,9 @@
   "cfg|USD/JPY|2026-11-11T13:00:00+00:00",
   "cfg|GBP/JPY|2026-11-11T15:00:00+00:00",
   "rt|GBP/JPY|2026-11-11T15:00:00+00:00",
-  "cf|GBP/JPY|2026-11-11T19:15:00+00:00"
+  "cf|GBP/JPY|2026-11-11T19:15:00+00:00",
+  "cfg|NZD/USD|2026-11-11T09:00:00+00:00",
+  "rt|NZD/USD|2026-11-11T09:00:00+00:00"
  ],
  "summary_date": "2026-11-11"
 }
