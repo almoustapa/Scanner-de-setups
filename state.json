@@ -41,16 +41,8 @@
    "direction": "neutre"
   }
  },
- "setups": {
-  "NZD/USD": {
-   "direction": "baissier",
-   "zone_top": 0.55169,
-   "zone_bot": 0.54913,
-   "break_time": "2026-11-17T02:00:00+00:00",
-   "retest": true
-  }
- },
- "h1_hour": "2026-11-17T17",
+ "setups": {},
+ "h1_hour": "2026-11-17T18",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
