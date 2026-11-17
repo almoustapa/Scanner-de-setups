@@ -48,16 +48,9 @@
    "zone_bot": 0.54913,
    "break_time": "2026-11-17T02:00:00+00:00",
    "retest": true
-  },
-  "USD/CAD": {
-   "direction": "haussier",
-   "zone_top": 1.42912,
-   "zone_bot": 1.42646,
-   "break_time": "2026-11-16T13:00:00+00:00",
-   "retest": true
   }
  },
- "h1_hour": "2026-11-17T13",
+ "h1_hour": "2026-11-17T14",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
