@@ -41,8 +41,16 @@
    "direction": "neutre"
   }
  },
- "setups": {},
- "h1_hour": "2026-11-19T00",
+ "setups": {
+  "AUD/USD": {
+   "direction": "baissier",
+   "zone_top": 0.67434,
+   "zone_bot": 0.67066,
+   "break_time": "2026-11-19T00:00:00+00:00",
+   "retest": false
+  }
+ },
+ "h1_hour": "2026-11-19T01",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
@@ -192,7 +200,8 @@
   "cfg|NZD/USD|2026-11-17T02:00:00+00:00",
   "rt|NZD/USD|2026-11-17T02:00:00+00:00",
   "cfg|NZD/USD|2026-11-18T08:00:00+00:00",
-  "rt|NZD/USD|2026-11-18T08:00:00+00:00"
+  "rt|NZD/USD|2026-11-18T08:00:00+00:00",
+  "cfg|AUD/USD|2026-11-19T00:00:00+00:00"
  ],
  "summary_date": "2026-11-18"
 }
