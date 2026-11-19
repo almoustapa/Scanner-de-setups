@@ -54,17 +54,17 @@
    "zone_top": 159.50278,
    "zone_bot": 159.13214,
    "break_time": "2026-11-19T02:00:00+00:00",
-   "retest": false
+   "retest": true
   },
   "USD/CAD": {
    "direction": "haussier",
    "zone_top": 1.43403,
    "zone_bot": 1.43008,
    "break_time": "2026-11-19T02:00:00+00:00",
-   "retest": false
+   "retest": true
   }
  },
- "h1_hour": "2026-11-19T03",
+ "h1_hour": "2026-11-19T05",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
@@ -217,7 +217,10 @@
   "rt|NZD/USD|2026-11-18T08:00:00+00:00",
   "cfg|AUD/USD|2026-11-19T00:00:00+00:00",
   "cfg|USD/JPY|2026-11-19T02:00:00+00:00",
-  "cfg|USD/CAD|2026-11-19T02:00:00+00:00"
+  "cfg|USD/CAD|2026-11-19T02:00:00+00:00",
+  "rt|USD/JPY|2026-11-19T02:00:00+00:00",
+  "rt|USD/CAD|2026-11-19T02:00:00+00:00",
+  "cf|USD/JPY|2026-11-19T04:45:00+00:00"
  ],
  "summary_date": "2026-11-18"
 }
