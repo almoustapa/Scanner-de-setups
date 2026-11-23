@@ -44,13 +44,48 @@
  "setups": {
   "USD/JPY": {
    "direction": "haussier",
-   "zone_top": 158.74996,
-   "zone_bot": 158.4641,
-   "break_time": "2026-11-22T23:00:00+00:00",
+   "zone_top": 159.18828,
+   "zone_bot": 158.80301,
+   "break_time": "2026-11-23T13:00:00+00:00",
+   "retest": true
+  },
+  "EUR/USD": {
+   "direction": "baissier",
+   "zone_top": 1.10055,
+   "zone_bot": 1.09654,
+   "break_time": "2026-11-23T10:00:00+00:00",
+   "retest": true
+  },
+  "AUD/USD": {
+   "direction": "baissier",
+   "zone_top": 0.6657,
+   "zone_bot": 0.66318,
+   "break_time": "2026-11-23T12:00:00+00:00",
+   "retest": true
+  },
+  "NZD/USD": {
+   "direction": "baissier",
+   "zone_top": 0.54905,
+   "zone_bot": 0.5462,
+   "break_time": "2026-11-23T12:00:00+00:00",
+   "retest": true
+  },
+  "USD/CAD": {
+   "direction": "haussier",
+   "zone_top": 1.43462,
+   "zone_bot": 1.43124,
+   "break_time": "2026-11-23T12:00:00+00:00",
+   "retest": true
+  },
+  "EUR/GBP": {
+   "direction": "baissier",
+   "zone_top": 0.8391,
+   "zone_bot": 0.83723,
+   "break_time": "2026-11-23T08:00:00+00:00",
    "retest": true
   }
  },
- "h1_hour": "2026-11-23T07",
+ "h1_hour": "2026-11-23T19",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
@@ -214,7 +249,19 @@
   "cfg|AUD/USD|2026-11-20T15:00:00+00:00",
   "rt|AUD/USD|2026-11-20T15:00:00+00:00",
   "cfg|USD/JPY|2026-11-22T23:00:00+00:00",
-  "rt|USD/JPY|2026-11-22T23:00:00+00:00"
+  "rt|USD/JPY|2026-11-22T23:00:00+00:00",
+  "cfg|EUR/USD|2026-11-23T10:00:00+00:00",
+  "rt|EUR/USD|2026-11-23T10:00:00+00:00",
+  "cfg|USD/JPY|2026-11-23T13:00:00+00:00",
+  "rt|USD/JPY|2026-11-23T13:00:00+00:00",
+  "cfg|AUD/USD|2026-11-23T12:00:00+00:00",
+  "rt|AUD/USD|2026-11-23T12:00:00+00:00",
+  "cfg|NZD/USD|2026-11-23T12:00:00+00:00",
+  "rt|NZD/USD|2026-11-23T12:00:00+00:00",
+  "cfg|USD/CAD|2026-11-23T12:00:00+00:00",
+  "rt|USD/CAD|2026-11-23T12:00:00+00:00",
+  "cfg|EUR/GBP|2026-11-23T08:00:00+00:00",
+  "rt|EUR/GBP|2026-11-23T08:00:00+00:00"
  ],
  "summary_date": "2026-11-23"
 }
