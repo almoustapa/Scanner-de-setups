@@ -1,48 +1,48 @@
 {
  "d1": {
   "EUR/USD": {
-   "date": "2026-11-25",
+   "date": "2026-11-26",
    "direction": "baissier"
   },
   "GBP/USD": {
-   "date": "2026-11-25",
+   "date": "2026-11-26",
    "direction": "neutre"
   },
   "USD/JPY": {
-   "date": "2026-11-25",
+   "date": "2026-11-26",
    "direction": "haussier"
   },
   "AUD/USD": {
-   "date": "2026-11-25",
+   "date": "2026-11-26",
    "direction": "baissier"
   },
   "NZD/USD": {
-   "date": "2026-11-25",
+   "date": "2026-11-26",
    "direction": "baissier"
   },
   "USD/CAD": {
-   "date": "2026-11-25",
+   "date": "2026-11-26",
    "direction": "haussier"
   },
   "USD/CHF": {
-   "date": "2026-11-25",
+   "date": "2026-11-26",
    "direction": "neutre"
   },
   "EUR/GBP": {
-   "date": "2026-11-25",
+   "date": "2026-11-26",
    "direction": "neutre"
   },
   "EUR/JPY": {
-   "date": "2026-11-25",
+   "date": "2026-11-26",
    "direction": "neutre"
   },
   "GBP/JPY": {
-   "date": "2026-11-25",
+   "date": "2026-11-26",
    "direction": "neutre"
   }
  },
  "setups": {},
- "h1_hour": "2026-11-25T18",
+ "h1_hour": "2026-11-26T01",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
