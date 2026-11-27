@@ -47,17 +47,24 @@
    "zone_top": 159.38086,
    "zone_bot": 159.10575,
    "break_time": "2026-11-27T08:00:00+00:00",
-   "retest": false
+   "retest": true
   },
-  "USD/CAD": {
-   "direction": "haussier",
-   "zone_top": 1.42376,
-   "zone_bot": 1.42079,
-   "break_time": "2026-11-26T14:00:00+00:00",
+  "EUR/USD": {
+   "direction": "baissier",
+   "zone_top": 1.09847,
+   "zone_bot": 1.09428,
+   "break_time": "2026-11-27T15:00:00+00:00",
+   "retest": true
+  },
+  "NZD/USD": {
+   "direction": "baissier",
+   "zone_top": 0.55045,
+   "zone_bot": 0.54707,
+   "break_time": "2026-11-27T15:00:00+00:00",
    "retest": true
   }
  },
- "h1_hour": "2026-11-27T11",
+ "h1_hour": "2026-11-27T20",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
@@ -245,7 +252,12 @@
   "rt|NZD/USD|2026-11-26T15:00:00+00:00",
   "cfg|USD/CAD|2026-11-26T14:00:00+00:00",
   "rt|USD/CAD|2026-11-26T14:00:00+00:00",
-  "cfg|USD/JPY|2026-11-27T08:00:00+00:00"
+  "cfg|USD/JPY|2026-11-27T08:00:00+00:00",
+  "cfg|EUR/USD|2026-11-27T15:00:00+00:00",
+  "rt|EUR/USD|2026-11-27T15:00:00+00:00",
+  "rt|USD/JPY|2026-11-27T08:00:00+00:00",
+  "cfg|NZD/USD|2026-11-27T15:00:00+00:00",
+  "rt|NZD/USD|2026-11-27T15:00:00+00:00"
  ],
  "summary_date": "2026-11-27"
 }
