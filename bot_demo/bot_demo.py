@@ -141,7 +141,7 @@ def bougies_h1(symbole, nombre=200):
     return [b for b in bougies if b["t"] + H1 <= maintenant()]
 
 
-LISTE_ANALYSE = ["R_10", "R_25", "R_50", "R_75", "R_100"]
+LISTE_ANALYSE = ["1HZ10V", "R_50", "R_75", "frxEURUSD", "frxGBPUSD", "frxAUDUSD"]
 D1 = 86400
 
 
