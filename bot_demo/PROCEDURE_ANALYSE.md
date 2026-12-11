@@ -4,7 +4,7 @@ Cette procédure est suivie à chaque lancement programmé. Tout se fait en fran
 
 ## Étapes
 1. Lire `bot_demo/METHODE_ALMOU.md` en entier. Ces règles priment sur tout le reste.
-2. Lire `bot_demo/etat_bot.json` : si la semaine est bloquée (2 gagnants, 2 perdants ou 3 trades), ne créer AUCUN plan. Noter seulement l'analyse dans le journal.
+2. Lire `bot_demo/etat_bot.json` (clé = date du jour, heure du Niger) : si la journée est bloquée (2 gagnants, 2 perdants ou 3 trades), ne créer AUCUN plan. Noter seulement l'analyse dans le journal.
 3. Lire `bot_demo/plans.json` :
    - ne jamais modifier un plan `ouvert` ;
    - un plan `en_attente` depuis plus de 72 h : passer son statut à `expire` ;

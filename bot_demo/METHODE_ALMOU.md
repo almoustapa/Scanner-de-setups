@@ -6,8 +6,9 @@ Toutes les cases sont obligatoires. Dans le doute, PAS de plan.
 ## 1. Cadre
 - Démo uniquement tant qu'Almou n'a pas validé le passage au réel.
 - Risque 1,5 % par trade (2 % maximum). Objectif RR 3.
-- 3 trades maximum par semaine : 2 gagnants = semaine finie, 2 perdants = semaine finie, 1 + 1 = un 3e trade.
-- Ne pas créer de plan si la semaine est bloquée (voir etat_bot.json).
+- Compte DÉMO : 3 trades maximum PAR JOUR (heure du Niger) : 2 gagnants = journée finie, 2 perdants = journée finie, 1 + 1 = un 3e trade.
+  (En réel, la règle d'Almou reste 3 trades maximum par SEMAINE.)
+- Ne pas créer de plan si la journée est bloquée (voir etat_bot.json, clé = date du jour).
 
 ## 2. D1 : seulement la direction
 - Tendance de fond : sommets et creux (plus hauts = haussier, plus bas = baissier).

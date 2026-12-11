@@ -16,7 +16,7 @@ checklist) est faite par Claude. Le bot applique mécaniquement :
        - RR réel (clôture -> TP) au moins égal au RR minimum, sinon on attend un retest.
   3. Entrée : contrat Multipliers (MULTUP / MULTDOWN) avec SL et TP côté serveur.
   4. Break-even : quand une bougie (H1 ou M15) clôture par le corps au-delà du niveau BE.
-  5. Règles de la semaine : 3 trades max ; 2 gagnants ou 2 perdants = semaine finie.
+  5. Règles du jour (démo) : 3 trades max par jour ; 2 gagnants ou 2 perdants = journée finie.
   6. Notifications Telegram à chaque étape.
 
 GARDE-FOUS DÉMO (le bot s'arrête si l'un d'eux échoue) :
@@ -51,9 +51,10 @@ PARAMS = {
     "risque_pct_max": 2.0,
     "rr_min": 3.0,            # RR minimum à la clôture de l'englobante
     "sma": 50,
-    "trades_max_semaine": 3,
-    "gagnants_max_semaine": 2,
-    "perdants_max_semaine": 2,
+    # Compte démo : limites PAR JOUR (heure du Niger) — beaucoup d'actifs + scalping M15
+    "trades_max_jour": 3,
+    "gagnants_max_jour": 2,
+    "perdants_max_jour": 2,
 }
 
 SIMULATION = "--simulation" in sys.argv
@@ -66,9 +67,9 @@ def maintenant():
 
 
 def semaine_iso(ts=None):
-    d = dt.datetime.fromtimestamp(ts or maintenant(), dt.timezone.utc)
-    an, sem, _ = d.isocalendar()
-    return f"{an}-S{sem:02d}"
+    """Clé de la PÉRIODE de comptage : la journée, à l'heure du Niger (UTC+1)."""
+    d = dt.datetime.fromtimestamp(ts or maintenant(), dt.timezone.utc) + dt.timedelta(hours=1)
+    return d.strftime("%Y-%m-%d")
 
 
 def heure_niger(ts):
@@ -265,12 +266,12 @@ def be_valide(position, bougies):
 
 def semaine_bloquee(etat):
     sem = etat.setdefault("semaines", {}).setdefault(semaine_iso(), {"trades": 0, "gagnants": 0, "perdants": 0})
-    if sem["gagnants"] >= PARAMS["gagnants_max_semaine"]:
-        return True, "2 trades gagnants cette semaine : semaine terminée"
-    if sem["perdants"] >= PARAMS["perdants_max_semaine"]:
-        return True, "2 trades perdants cette semaine : semaine terminée"
-    if sem["trades"] >= PARAMS["trades_max_semaine"]:
-        return True, "3 trades déjà pris cette semaine"
+    if sem["gagnants"] >= PARAMS["gagnants_max_jour"]:
+        return True, "2 trades gagnants aujourd'hui : journée terminée"
+    if sem["perdants"] >= PARAMS["perdants_max_jour"]:
+        return True, "2 trades perdants aujourd'hui : journée terminée"
+    if sem["trades"] >= PARAMS["trades_max_jour"]:
+        return True, "3 trades déjà pris aujourd'hui"
     return False, ""
 
 
@@ -422,7 +423,7 @@ def traiter_plan(plan, etat):
                     sem["perdants"] += 1
                     issue = "🔻 stop touché"
                 telegram(f"<b>{nom} — trade terminé</b>\n{issue} : {profit:+.2f} $\n"
-                         f"Semaine : {sem['trades']} trade(s), {sem['gagnants']} gagnant(s), {sem['perdants']} perdant(s)")
+                         f"Aujourd'hui : {sem['trades']} trade(s), {sem['gagnants']} gagnant(s), {sem['perdants']} perdant(s)")
                 return
             if not plan.get("be_fait") and be_valide(plan, bougies):
                 commission = float(poc.get("commission") or 0)
