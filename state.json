@@ -1,56 +1,77 @@
 {
  "d1": {
   "EUR/USD": {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "direction": "baissier"
   },
   "GBP/USD": {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "direction": "baissier"
   },
   "USD/JPY": {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "direction": "haussier"
   },
   "AUD/USD": {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "direction": "baissier"
   },
   "NZD/USD": {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "direction": "baissier"
   },
   "USD/CAD": {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "direction": "baissier"
   },
   "USD/CHF": {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "direction": "haussier"
   },
   "EUR/GBP": {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "direction": "neutre"
   },
   "EUR/JPY": {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "direction": "haussier"
   },
   "GBP/JPY": {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "direction": "haussier"
   }
  },
  "setups": {
-  "EUR/JPY": {
+  "EUR/USD": {
+   "direction": "baissier",
+   "zone_top": 1.08977,
+   "zone_bot": 1.0839,
+   "break_time": "2026-12-10T14:00:00+00:00",
+   "retest": false
+  },
+  "GBP/USD": {
+   "direction": "baissier",
+   "zone_top": 1.30541,
+   "zone_bot": 1.29999,
+   "break_time": "2026-12-10T14:00:00+00:00",
+   "retest": false
+  },
+  "NZD/USD": {
+   "direction": "baissier",
+   "zone_top": 0.54347,
+   "zone_bot": 0.5395,
+   "break_time": "2026-12-10T14:00:00+00:00",
+   "retest": false
+  },
+  "USD/CHF": {
    "direction": "haussier",
-   "zone_top": 175.04509,
-   "zone_bot": 174.53569,
-   "break_time": "2026-12-09T07:00:00+00:00",
-   "retest": true
+   "zone_top": 0.85443,
+   "zone_bot": 0.85119,
+   "break_time": "2026-12-10T08:00:00+00:00",
+   "retest": false
   }
  },
- "h1_hour": "2026-12-10T07",
+ "h1_hour": "2026-12-11T01",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
@@ -301,7 +322,11 @@
   "cfg|EUR/GBP|2026-12-09T07:00:00+00:00",
   "rt|EUR/GBP|2026-12-09T07:00:00+00:00",
   "cfg|EUR/JPY|2026-12-09T07:00:00+00:00",
-  "rt|EUR/JPY|2026-12-09T07:00:00+00:00"
+  "rt|EUR/JPY|2026-12-09T07:00:00+00:00",
+  "cfg|EUR/USD|2026-12-10T14:00:00+00:00",
+  "cfg|GBP/USD|2026-12-10T14:00:00+00:00",
+  "cfg|NZD/USD|2026-12-10T14:00:00+00:00",
+  "cfg|USD/CHF|2026-12-10T08:00:00+00:00"
  ],
  "summary_date": "2026-12-10"
 }
