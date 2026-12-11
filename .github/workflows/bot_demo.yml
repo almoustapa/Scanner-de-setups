@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "bot-demo"
           git config user.email "bot-demo@users.noreply.github.com"
-          git add bot_demo/plans.json bot_demo/etat_bot.json bot_demo/donnees
+          git add -A bot_demo
           if ! git diff --cached --quiet; then
             git commit -m "bot demo : mise a jour des plans"
             for i in 1 2 3 4 5; do
