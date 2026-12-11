@@ -450,6 +450,13 @@ def main():
         if plan.get("statut") not in ("en_attente", "ouvert"):
             continue
         plan.setdefault("cree_ts", maintenant())
+        if plan.get("statut") == "en_attente" and not plan.get("notifie") and not SIMULATION:
+            fleche = "🟢 ACHAT" if plan["sens"] == "achat" else "🔴 VENTE"
+            telegram(f"🧠 <b>Nouveau plan de Claude — {plan.get('nom', plan['symbole'])}</b>\n"
+                     f"{fleche} si clôture H1 {'au-dessus' if plan['sens'] == 'achat' else 'en dessous'} de {plan['ligne']}\n"
+                     f"SL {plan['stop']} | TP {plan['tp']} | BE {plan.get('be')} | annulation {plan.get('annulation')}\n\n"
+                     f"{plan.get('analyse', '')}")
+            plan["notifie"] = True
         try:
             traiter_plan(plan, etat)
         except SystemExit as e:
