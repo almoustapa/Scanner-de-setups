@@ -1,0 +1,66 @@
+name: Bot demo (execution des plans)
+
+on:
+  schedule:
+    - cron: '3,33 * * * *'   # toutes les 30 min (les bougies H1 cloturent a l'heure pile)
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Test : message Telegram + verification de la connexion DEMO'
+        type: boolean
+        default: false
+      simulation:
+        description: 'Simulation : evalue les plans sans trader'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot-demo
+  cancel-in-progress: false
+
+jobs:
+  executer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installer les dependances
+        run: pip install -r bot_demo/requirements.txt
+
+      - name: Lancer le bot
+        working-directory: bot_demo
+        env:
+          MODE: demo
+          DERIV_PAT: ${{ secrets.DERIV_PAT }}
+          DERIV_APP_ID: ${{ secrets.DERIV_APP_ID }}
+          DERIV_DEMO_ACCOUNT_ID: ${{ secrets.DERIV_DEMO_ACCOUNT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.test }}" = "true" ]; then ARGS="--test"; fi
+          if [ "${{ inputs.simulation }}" = "true" ]; then ARGS="--simulation"; fi
+          python bot_demo.py $ARGS
+
+      - name: Enregistrer les plans et l'etat
+        if: always()
+        run: |
+          git config user.name "bot-demo"
+          git config user.email "bot-demo@users.noreply.github.com"
+          git add bot_demo/plans.json bot_demo/etat_bot.json bot_demo/donnees
+          if ! git diff --cached --quiet; then
+            git commit -m "bot demo : mise a jour des plans"
+            for i in 1 2 3 4 5; do
+              git pull --rebase -X theirs origin main && git push && break
+              echo "Nouvelle tentative ($i)..."
+              sleep 5
+            done
+          fi
