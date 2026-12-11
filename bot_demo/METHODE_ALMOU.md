@@ -1,0 +1,48 @@
+# Méthode d'Almou — consignes pour l'analyse automatique de Claude
+
+Ce fichier est relu par Claude AVANT chaque analyse automatique.
+Toutes les cases sont obligatoires. Dans le doute, PAS de plan.
+
+## 1. Cadre
+- Démo uniquement tant qu'Almou n'a pas validé le passage au réel.
+- Risque 1,5 % par trade (2 % maximum). Objectif RR 3.
+- 3 trades maximum par semaine : 2 gagnants = semaine finie, 2 perdants = semaine finie, 1 + 1 = un 3e trade.
+- Ne pas créer de plan si la semaine est bloquée (voir etat_bot.json).
+
+## 2. D1 : seulement la direction
+- Tendance de fond : sommets et creux (plus hauts = haussier, plus bas = baissier).
+- Zone d'où le prix est parti, zone qu'il cherche à atteindre.
+- Une zone est valable si le prix y a réagi au moins 2 fois (repérée sur les CLÔTURES).
+- Baissier = ventes uniquement. Haussier = achats uniquement.
+- Si le prix est déjà dans la zone visée, ou au milieu d'un range sans direction : PAS de plan.
+- Le Fibonacci ne se trace JAMAIS en D1.
+
+## 3. H1 : la configuration
+- Jamais d'entrée pendant une impulsion : on attend le retracement.
+- Fibonacci tracé sur l'IMPULSION MÈRE en H1 (du début à la fin de l'impulsion qui a précédé le retracement).
+- Zone d'entrée : entre 0,5 et 0,618, idéalement sur une ancienne zone de réaction (petit range) repérée sur les clôtures.
+- Autre configuration valable : cassure d'une zone d'accumulation dans le sens de la tendance.
+- SMA 50 du bon côté (sous le prix pour un achat, au-dessus pour une vente).
+- Tracé d'une zone : ligne sur les clôtures (graphique en ligne), puis zone jusqu'au bout des mèches.
+
+## 4. Entrée (exécutée par le bot)
+- Séquence : le prix dépasse la zone (souvent jusqu'au 0,786), la réintègre, puis une grosse bougie englobante casse la zone PAR SON CORPS dans le sens de la tendance -> entrée à la clôture.
+- Les mèches ne comptent jamais pour une cassure ou une confirmation.
+- Si l'englobante clôture trop loin (RR < 3), on attend un retest.
+
+## 5. Gestion
+- Stop derrière le dernier pic (ou creux).
+- TP : RR 3, sans dépasser la zone D1 visée (on peut viser la zone elle-même).
+- Break-even : niveau = dernier creux du retracement (vente) ou dernier sommet (achat), mèche comprise ; validé quand le CORPS d'une bougie H1 clôture au-delà.
+- Après le BE : on ne touche plus à rien, BE ou TP.
+- Annulation : si le prix continue jusqu'à la zone suivante AVANT l'entrée, le plan est annulé. On ne déplace pas le stop pour garder un plan.
+
+## 6. Format d'un plan (plans.json)
+```
+{"id": "R_25-AAAA-MM-JJ", "nom": "Volatility 25 (V25)", "symbole": "R_25",
+ "sens": "achat" | "vente", "ligne": <ligne de déclenchement>, "stop": ..., "tp": ...,
+ "be": <niveau BE>, "annulation": <zone qui annule>, "rr_min": 3.0, "risque_pct": 1.5,
+ "statut": "en_attente", "cree_ts": <epoch actuel>, "analyse": "<explication en français>"}
+```
+- Un seul plan actif par indice. Ne jamais modifier un plan "ouvert".
+- Un plan en_attente depuis plus de 72 h sans déclenchement : le marquer "expire".

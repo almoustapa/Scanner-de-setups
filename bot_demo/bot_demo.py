@@ -1,0 +1,475 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+BOT D'EXÉCUTION DÉMO — stratégie d'Almou (HEOA)
+================================================
+Rôle : exécuter AUTOMATIQUEMENT les plans de trade écrits par Claude
+dans plans.json, sur le compte DÉMO Deriv uniquement.
+
+Le bot n'analyse pas le marché : l'analyse (D1, Fibonacci H1, zones,
+checklist) est faite par Claude. Le bot applique mécaniquement :
+  1. Annulation : si le prix atteint le niveau d'annulation avant l'entrée.
+  2. Confirmation (H1, bougie clôturée) :
+       - englobante dans le sens du plan (corps qui englobe le corps précédent),
+       - clôture par le CORPS au-delà de la ligne de déclenchement,
+       - SMA 50 du bon côté,
+       - RR réel (clôture -> TP) au moins égal au RR minimum, sinon on attend un retest.
+  3. Entrée : contrat Multipliers (MULTUP / MULTDOWN) avec SL et TP côté serveur.
+  4. Break-even : quand une bougie H1 clôture par le corps au-delà du niveau BE.
+  5. Règles de la semaine : 3 trades max ; 2 gagnants ou 2 perdants = semaine finie.
+  6. Notifications Telegram à chaque étape.
+
+GARDE-FOUS DÉMO (le bot s'arrête si l'un d'eux échoue) :
+  - la variable MODE doit valoir "demo" ;
+  - le compte choisi doit être de type "demo" ;
+  - l'adresse WebSocket fournie par Deriv doit contenir "/ws/demo".
+
+Options :
+  --simulation : analyse les plans et affiche ce qui serait fait, sans trader.
+  --test       : envoie un message Telegram de test et vérifie la connexion démo.
+"""
+
+import json
+import os
+import sys
+import time
+import datetime as dt
+
+import requests
+import websocket  # paquet "websocket-client"
+
+# ---------------------------------------------------------------- CONFIGURATION
+API_REST = "https://api.derivws.com"
+WS_PUBLIC = "wss://api.derivws.com/trading/v1/options/ws/public"
+H1 = 3600
+FICHIER_PLANS = "plans.json"
+FICHIER_ETAT = "etat_bot.json"
+
+PARAMS = {
+    "risque_pct": 1.5,        # % du solde risqué par trade (2 % maximum)
+    "risque_pct_max": 2.0,
+    "rr_min": 3.0,            # RR minimum à la clôture de l'englobante
+    "sma": 50,
+    "trades_max_semaine": 3,
+    "gagnants_max_semaine": 2,
+    "perdants_max_semaine": 2,
+}
+
+SIMULATION = "--simulation" in sys.argv
+TEST = "--test" in sys.argv
+
+
+# ---------------------------------------------------------------- OUTILS
+def maintenant():
+    return int(time.time())
+
+
+def semaine_iso(ts=None):
+    d = dt.datetime.fromtimestamp(ts or maintenant(), dt.timezone.utc)
+    an, sem, _ = d.isocalendar()
+    return f"{an}-S{sem:02d}"
+
+
+def heure_niger(ts):
+    return (dt.datetime.fromtimestamp(ts, dt.timezone.utc) + dt.timedelta(hours=1)).strftime("%d/%m %H:%M")
+
+
+def lire_json(chemin, defaut):
+    try:
+        with open(chemin, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return defaut
+
+
+def ecrire_json(chemin, donnees):
+    with open(chemin, "w", encoding="utf-8") as f:
+        json.dump(donnees, f, ensure_ascii=False, indent=2)
+
+
+def telegram(texte):
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    chat = os.environ.get("TELEGRAM_CHAT_ID")
+    print("[TELEGRAM]", texte.replace("\n", " | "))
+    if not token or not chat or SIMULATION:
+        return
+    try:
+        requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
+                      data={"chat_id": chat, "text": texte, "parse_mode": "HTML"},
+                      timeout=20)
+    except requests.RequestException as e:
+        print("Erreur Telegram :", e)
+
+
+# ---------------------------------------------------------------- WEBSOCKET
+class Connexion:
+    """Petite enveloppe synchrone autour d'une connexion WebSocket Deriv."""
+
+    def __init__(self, url):
+        self.ws = websocket.create_connection(url, timeout=30)
+        self.req = 0
+
+    def envoyer(self, message):
+        self.req += 1
+        message = dict(message, req_id=self.req)
+        self.ws.send(json.dumps(message))
+        while True:
+            rep = json.loads(self.ws.recv())
+            if rep.get("req_id") == self.req:
+                if "error" in rep:
+                    raise RuntimeError(f"{rep['error'].get('code')} : {rep['error'].get('message')}")
+                return rep
+
+    def fermer(self):
+        try:
+            self.ws.close()
+        except Exception:
+            pass
+
+
+# ---------------------------------------------------------------- DONNÉES
+def bougies_h1(symbole, nombre=200):
+    """Bougies H1 CLÔTURÉES (la bougie en cours est retirée)."""
+    c = Connexion(WS_PUBLIC)
+    try:
+        rep = c.envoyer({"ticks_history": symbole, "style": "candles",
+                         "granularity": H1, "count": nombre + 1, "end": "latest"})
+    finally:
+        c.fermer()
+    bougies = [{"t": int(b["epoch"]), "o": float(b["open"]), "h": float(b["high"]),
+                "l": float(b["low"]), "c": float(b["close"])} for b in rep.get("candles", [])]
+    return [b for b in bougies if b["t"] + H1 <= maintenant()]
+
+
+LISTE_ANALYSE = ["R_10", "R_25", "R_50", "R_75", "R_100"]
+D1 = 86400
+
+
+def exporter_bougies():
+    """
+    Enregistre les bougies D1 et H1 des indices surveillés dans donnees/,
+    pour que Claude puisse faire ses analyses automatiques depuis GitHub.
+    Les D1 sont rafraîchies une fois par heure, les H1 à chaque passage.
+    """
+    os.makedirs("donnees", exist_ok=True)
+    c = Connexion(WS_PUBLIC)
+    try:
+        for sym in LISTE_ANALYSE:
+            for nom_tf, gran, nb in (("H1", H1, 300), ("D1", D1, 300)):
+                chemin = f"donnees/{sym}_{nom_tf}.json"
+                if nom_tf == "D1" and maintenant() - lire_json(chemin, {}).get("maj", 0) < 3000:
+                    continue
+                try:
+                    rep = c.envoyer({"ticks_history": sym, "style": "candles", "granularity": gran,
+                                     "count": nb, "end": "latest"})
+                    bg = [[int(b["epoch"]), float(b["open"]), float(b["high"]), float(b["low"]), float(b["close"])]
+                          for b in rep.get("candles", [])]
+                    ecrire_json(chemin, {"symbole": sym, "unite": nom_tf, "maj": maintenant(),
+                                         "colonnes": ["epoch", "open", "high", "low", "close"], "bougies": bg})
+                except Exception as e:
+                    print(f"Export {sym} {nom_tf} impossible :", e)
+    finally:
+        c.fermer()
+
+
+def sma(bougies, n):
+    if len(bougies) < n:
+        return None
+    return sum(b["c"] for b in bougies[-n:]) / n
+
+
+# ---------------------------------------------------------------- RÈGLES (logique pure, testée)
+def est_englobante(prec, b, sens):
+    """Englobante dans le sens du plan : le corps de b englobe le corps de prec."""
+    haut_b, bas_b = max(b["o"], b["c"]), min(b["o"], b["c"])
+    haut_p, bas_p = max(prec["o"], prec["c"]), min(prec["o"], prec["c"])
+    if sens == "achat" and not (b["c"] > b["o"] and prec["c"] < prec["o"]):
+        return False
+    if sens == "vente" and not (b["c"] < b["o"] and prec["c"] > prec["o"]):
+        return False
+    return haut_b >= haut_p and bas_b <= bas_p and (haut_b - bas_b) > (haut_p - bas_p)
+
+
+def verifier_annulation(plan, bougies):
+    """Vrai si une bougie clôturée depuis la création du plan a atteint le niveau d'annulation."""
+    niveau = plan.get("annulation")
+    if niveau is None:
+        return False
+    for b in bougies:
+        if b["t"] + H1 <= plan["cree_ts"]:
+            continue
+        if plan["sens"] == "achat" and b["l"] <= niveau:
+            return True
+        if plan["sens"] == "vente" and b["h"] >= niveau:
+            return True
+    return False
+
+
+def evaluer_entree(plan, bougies, rr_min):
+    """
+    Regarde la DERNIÈRE bougie H1 clôturée.
+    Retourne (decision, raison, details) avec decision dans
+    {"entrer", "attendre", "trop_loin"}.
+    """
+    if len(bougies) < PARAMS["sma"] + 2:
+        return "attendre", "pas assez de bougies", {}
+    b, prec = bougies[-1], bougies[-2]
+    if b["t"] + H1 <= plan["cree_ts"]:
+        return "attendre", "aucune nouvelle bougie clôturée depuis le plan", {}
+    s = sma(bougies, PARAMS["sma"])
+    sens, ligne, stop, tp = plan["sens"], plan["ligne"], plan["stop"], plan["tp"]
+
+    if sens == "achat":
+        if not b["c"] > ligne:
+            return "attendre", "pas de clôture (corps) au-dessus de la ligne", {}
+        if not b["c"] > s:
+            return "attendre", f"clôture sous la SMA 50 ({s:.4f})", {}
+    else:
+        if not b["c"] < ligne:
+            return "attendre", "pas de clôture (corps) sous la ligne", {}
+        if not b["c"] < s:
+            return "attendre", f"clôture au-dessus de la SMA 50 ({s:.4f})", {}
+
+    if not est_englobante(prec, b, sens):
+        return "attendre", "clôture au-delà de la ligne mais pas d'englobante", {}
+
+    risque = abs(b["c"] - stop)
+    gain = abs(tp - b["c"])
+    if risque <= 0 or (sens == "achat" and not (stop < b["c"] < tp)) or (sens == "vente" and not (tp < b["c"] < stop)):
+        return "attendre", "clôture hors de la fourchette stop/TP", {}
+    rr = gain / risque
+    details = {"cloture": b["c"], "rr": round(rr, 2), "sma": s, "bougie": b["t"]}
+    if rr < rr_min:
+        return "trop_loin", f"englobante trop loin de la zone (RR {rr:.2f} < {rr_min}) : on attend un retest", details
+    return "entrer", f"englobante confirmée, RR {rr:.2f}", details
+
+
+def be_valide(position, bougies):
+    """Vrai si une bougie clôturée APRÈS l'entrée a clôturé par le corps au-delà du niveau BE."""
+    niveau = position.get("be")
+    if niveau is None:
+        return False
+    debut = (position["entree_ts"] // H1) * H1  # bougie pendant laquelle on est entré
+    for b in bougies:
+        if b["t"] < debut:
+            continue
+        if position["sens"] == "achat" and b["c"] > niveau:
+            return True
+        if position["sens"] == "vente" and b["c"] < niveau:
+            return True
+    return False
+
+
+def semaine_bloquee(etat):
+    sem = etat.setdefault("semaines", {}).setdefault(semaine_iso(), {"trades": 0, "gagnants": 0, "perdants": 0})
+    if sem["gagnants"] >= PARAMS["gagnants_max_semaine"]:
+        return True, "2 trades gagnants cette semaine : semaine terminée"
+    if sem["perdants"] >= PARAMS["perdants_max_semaine"]:
+        return True, "2 trades perdants cette semaine : semaine terminée"
+    if sem["trades"] >= PARAMS["trades_max_semaine"]:
+        return True, "3 trades déjà pris cette semaine"
+    return False, ""
+
+
+def calcul_taille(solde, risque_pct, entree, stop, tp, multiplicateurs):
+    """
+    Multipliers : gain/perte ≈ mise × multiplicateur × variation relative du prix.
+    On veut : perte au stop = risque (en $), et la mise doit couvrir cette perte.
+    -> notionnel N = risque × entrée / |entrée - stop| ; on prend le plus grand
+       multiplicateur m tel que mise = N / m >= risque (donc m <= entrée / |entrée - stop|).
+    """
+    risque = round(solde * risque_pct / 100, 2)
+    distance = abs(entree - stop)
+    m_max = entree / distance
+    possibles = sorted(m for m in multiplicateurs if m <= m_max)
+    if not possibles:
+        return None
+    m = possibles[-1]
+    notionnel = risque * entree / distance
+    mise = round(notionnel / m, 2)
+    sl = round(mise * m * distance / entree, 2)
+    tp_montant = round(mise * m * abs(tp - entree) / entree, 2)
+    return {"risque": risque, "multiplicateur": m, "mise": mise, "sl": sl, "tp": tp_montant}
+
+
+# ---------------------------------------------------------------- COMPTE DÉMO
+def entetes():
+    return {"Authorization": f"Bearer {os.environ['DERIV_PAT']}",
+            "Deriv-App-ID": os.environ["DERIV_APP_ID"],
+            "Content-Type": "application/json"}
+
+
+def connexion_demo():
+    """Ouvre une connexion WebSocket sur le compte DÉMO, avec tous les garde-fous."""
+    if os.environ.get("MODE", "").lower() != "demo":
+        raise SystemExit("ARRÊT : la variable MODE doit valoir 'demo'.")
+    rep = requests.get(f"{API_REST}/trading/v1/options/accounts", headers=entetes(), timeout=30)
+    rep.raise_for_status()
+    comptes = rep.json().get("data", [])
+    demos = [c for c in comptes if c.get("account_type") == "demo" and c.get("status", "active") == "active"]
+    if not demos:
+        raise SystemExit("ARRÊT : aucun compte démo actif trouvé.")
+    voulu = os.environ.get("DERIV_DEMO_ACCOUNT_ID")
+    compte = next((c for c in demos if c.get("account_id") == voulu), demos[0]) if voulu else demos[0]
+    if compte.get("account_type") != "demo":
+        raise SystemExit("ARRÊT : le compte choisi n'est pas un compte démo.")
+    rep = requests.post(f"{API_REST}/trading/v1/options/accounts/{compte['account_id']}/otp",
+                        headers=entetes(), timeout=30)
+    rep.raise_for_status()
+    url = rep.json()["data"]["url"]
+    if "/ws/demo" not in url:
+        raise SystemExit("ARRÊT : l'adresse fournie n'est pas celle du compte démo.")
+    return Connexion(url), compte
+
+
+def multiplicateurs_disponibles(c, symbole, contrat, devise):
+    rep = c.envoyer({"contracts_for": symbole, "currency": devise})
+    for ct in rep["contracts_for"]["available"]:
+        if ct.get("contract_type") == contrat and ct.get("multiplier_range"):
+            return [float(m) for m in ct["multiplier_range"]]
+    raise RuntimeError(f"Multipliers indisponibles pour {symbole}")
+
+
+# ---------------------------------------------------------------- TRAITEMENT D'UN PLAN
+def traiter_plan(plan, etat):
+    sym, nom = plan["symbole"], plan.get("nom", plan["symbole"])
+    bougies = bougies_h1(sym)
+    if not bougies:
+        print(f"{nom} : pas de données")
+        return
+
+    # ----- plan en attente
+    if plan["statut"] == "en_attente":
+        if verifier_annulation(plan, bougies):
+            plan["statut"] = "annule"
+            plan["ferme_le"] = maintenant()
+            telegram(f"❌ <b>{nom} — plan annulé</b>\nLe prix a atteint la zone d'annulation ({plan['annulation']}) avant l'entrée.")
+            return
+        derniere = bougies[-1]["t"]
+        if plan.get("derniere_bougie_vue") == derniere:
+            return  # bougie déjà évaluée
+        plan["derniere_bougie_vue"] = derniere
+
+        rr_min = plan.get("rr_min", PARAMS["rr_min"])
+        decision, raison, det = evaluer_entree(plan, bougies, rr_min)
+        print(f"{nom} : {decision} — {raison}")
+        if decision == "trop_loin":
+            telegram(f"⏳ <b>{nom}</b> : {raison}.")
+            return
+        if decision != "entrer":
+            return
+
+        bloquee, pourquoi = semaine_bloquee(etat)
+        if bloquee:
+            telegram(f"🛑 <b>{nom}</b> : confirmation vue, mais {pourquoi}. Pas d'entrée.")
+            return
+
+        contrat = "MULTUP" if plan["sens"] == "achat" else "MULTDOWN"
+        if SIMULATION:
+            telegram(f"🧪 SIMULATION <b>{nom}</b> : j'entrerais en {plan['sens']} à {det['cloture']} "
+                     f"(SL {plan['stop']}, TP {plan['tp']}, RR {det['rr']}).")
+            return
+
+        c, compte = connexion_demo()
+        try:
+            solde = float(c.envoyer({"balance": 1})["balance"]["balance"])
+            devise = compte.get("currency", "USD")
+            mults = multiplicateurs_disponibles(c, sym, contrat, devise)
+            risque_pct = min(plan.get("risque_pct", PARAMS["risque_pct"]), PARAMS["risque_pct_max"])
+            taille = calcul_taille(solde, risque_pct, det["cloture"], plan["stop"], plan["tp"], mults)
+            if not taille:
+                telegram(f"⚠️ <b>{nom}</b> : stop trop large pour les multiplicateurs disponibles. Pas d'entrée.")
+                return
+            achat = c.envoyer({"buy": 1, "price": taille["mise"], "parameters": {
+                "amount": taille["mise"], "basis": "stake", "contract_type": contrat,
+                "currency": devise, "symbol": sym, "multiplier": taille["multiplicateur"],
+                "limit_order": {"stop_loss": taille["sl"], "take_profit": taille["tp"]}}})["buy"]
+        finally:
+            c.fermer()
+
+        plan.update({"statut": "ouvert", "contract_id": achat["contract_id"], "entree_ts": maintenant(),
+                     "entree": det["cloture"], "taille": taille, "be_fait": False})
+        sem = etat["semaines"][semaine_iso()]
+        sem["trades"] += 1
+        telegram(f"✅ <b>{nom} — {plan['sens'].upper()} ouvert (DÉMO)</b>\n"
+                 f"Entrée ≈ {det['cloture']} | SL {plan['stop']} | TP {plan['tp']} | RR {det['rr']}\n"
+                 f"Mise {taille['mise']} $ × {taille['multiplicateur']} | risque {taille['risque']} $\n"
+                 f"BE si clôture H1 au-delà de {plan.get('be')}")
+        return
+
+    # ----- position ouverte
+    if plan["statut"] == "ouvert":
+        if SIMULATION:
+            print(f"{nom} : position ouverte (simulation, pas de suivi)")
+            return
+        c, _ = connexion_demo()
+        try:
+            poc = c.envoyer({"proposal_open_contract": 1, "contract_id": plan["contract_id"]})["proposal_open_contract"]
+            if poc.get("is_sold"):
+                profit = float(poc.get("profit", 0))
+                plan.update({"statut": "termine", "profit": profit, "ferme_le": maintenant()})
+                sem = etat["semaines"].setdefault(semaine_iso(), {"trades": 0, "gagnants": 0, "perdants": 0})
+                if profit > 0.5:
+                    sem["gagnants"] += 1
+                    issue = "🎯 TP touché" if not plan.get("be_fait") else "🎯 gagnant"
+                elif plan.get("be_fait") and profit > -plan["taille"]["risque"] * 0.2:
+                    issue = "⚖️ sorti au break-even"
+                else:
+                    sem["perdants"] += 1
+                    issue = "🔻 stop touché"
+                telegram(f"<b>{nom} — trade terminé</b>\n{issue} : {profit:+.2f} $\n"
+                         f"Semaine : {sem['trades']} trade(s), {sem['gagnants']} gagnant(s), {sem['perdants']} perdant(s)")
+                return
+            if not plan.get("be_fait") and be_valide(plan, bougies):
+                commission = float(poc.get("commission") or 0)
+                nouveau_sl = round(max(commission, 0.10), 2)
+                c.envoyer({"contract_update": 1, "contract_id": plan["contract_id"],
+                           "limit_order": {"stop_loss": nouveau_sl, "take_profit": plan["taille"]["tp"]}})
+                plan["be_fait"] = True
+                telegram(f"🔒 <b>{nom} — break-even</b>\nUne bougie H1 a clôturé au-delà de {plan['be']}. "
+                         f"Stop ramené à l'entrée (perte max {nouveau_sl} $ de frais).")
+        finally:
+            c.fermer()
+
+
+# ---------------------------------------------------------------- PROGRAMME PRINCIPAL
+def main():
+    if TEST:
+        telegram("🤖 Test du bot démo : message reçu.")
+        c, compte = connexion_demo()
+        try:
+            solde = c.envoyer({"balance": 1})["balance"]
+            telegram(f"🤖 Connexion DÉMO OK — compte {compte['account_id']}, solde {solde['balance']} {solde.get('currency', '')}")
+        finally:
+            c.fermer()
+        return
+
+    donnees = lire_json(FICHIER_PLANS, {"plans": []})
+    etat = lire_json(FICHIER_ETAT, {})
+    for plan in donnees.get("plans", []):
+        if plan.get("statut") not in ("en_attente", "ouvert"):
+            continue
+        plan.setdefault("cree_ts", maintenant())
+        try:
+            traiter_plan(plan, etat)
+        except SystemExit as e:
+            telegram(f"⛔ Bot démo arrêté : {e}")
+            raise
+        except Exception as e:  # une erreur sur un plan ne bloque pas les autres
+            print(f"Erreur sur {plan.get('nom')} :", e)
+            erreurs = etat.setdefault("erreurs_notifiees", {})
+            cle = f"{plan.get('id')}-{dt.date.today()}"
+            if not erreurs.get(cle):
+                erreurs[cle] = True
+                telegram(f"⚠️ Erreur bot démo sur {plan.get('nom')} : {e}")
+    if not SIMULATION:
+        ecrire_json(FICHIER_PLANS, donnees)
+        ecrire_json(FICHIER_ETAT, etat)
+        try:
+            exporter_bougies()
+        except Exception as e:
+            print("Export des bougies impossible :", e)
+
+
+if __name__ == "__main__":
+    main()

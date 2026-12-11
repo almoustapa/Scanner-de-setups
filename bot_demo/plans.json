@@ -1,0 +1,37 @@
+{
+  "_mode_emploi": "Plans écrits par Claude. statut : en_attente -> ouvert -> termine, ou annule. Le bot ne touche qu'aux plans en_attente et ouvert. Prix en points de l'indice.",
+  "plans": [
+    {
+      "id": "V25-2026-12-11",
+      "nom": "Volatility 25 (V25)",
+      "symbole": "R_25",
+      "sens": "achat",
+      "ligne": 3077.59,
+      "stop": 3057.0,
+      "tp": 3160.0,
+      "be": 3115.22,
+      "annulation": 3038.0,
+      "rr_min": 3.0,
+      "risque_pct": 1.5,
+      "statut": "en_attente",
+      "cree_ts": 1797027134,
+      "analyse": "D1 haussier, zone visée 3160 (résistance). Fibonacci H1 sur l'impulsion 3018 -> 3156 : zone 0,5-0,618 = 3071-3087, ligne de range 3077,6. Prix sous la zone (dépassement). Entrée sur englobante H1 qui clôture au-dessus de 3077,6 avec prix au-dessus de la SMA 50. Annulé si le prix touche 3038 (creux du 10 déc)."
+    },
+    {
+      "id": "V50-2026-12-11",
+      "nom": "Volatility 50 (V50)",
+      "symbole": "R_50",
+      "sens": "vente",
+      "ligne": 80.40,
+      "stop": 81.23,
+      "tp": 76.03,
+      "be": 79.34,
+      "annulation": 82.79,
+      "rr_min": 3.0,
+      "risque_pct": 1.5,
+      "statut": "en_attente",
+      "cree_ts": 1797027134,
+      "analyse": "D1 baissier sous la SMA 50, zone visée 73-75. H1 : zone d'accumulation 80,40-82,79, sommets descendants, prix sous la SMA 50. Fausse cassure le 11 déc (retour dans le range). Entrée sur englobante H1 baissière qui clôture sous 80,40. Annulé si le prix casse le haut du range (82,79)."
+    }
+  ]
+}
