@@ -39,7 +39,7 @@ jobs:
         working-directory: bot_demo
         env:
           MODE: demo
-          DERIV_PAT: ${{ secrets.DERIV_PAT }}
+          DERIV_PAT: ${{ secrets.DERI_PAT }}
           DERIV_APP_ID: ${{ secrets.DERIV_APP_ID }}
           DERIV_DEMO_ACCOUNT_ID: ${{ secrets.DERIV_DEMO_ACCOUNT_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
