@@ -9,13 +9,13 @@ dans plans.json, sur le compte DÉMO Deriv uniquement.
 Le bot n'analyse pas le marché : l'analyse (D1, Fibonacci H1, zones,
 checklist) est faite par Claude. Le bot applique mécaniquement :
   1. Annulation : si le prix atteint le niveau d'annulation avant l'entrée.
-  2. Confirmation (H1, bougie clôturée) :
+  2. Confirmation (H1 ou M15 selon le plan, bougie clôturée) :
        - englobante dans le sens du plan (corps qui englobe le corps précédent),
        - clôture par le CORPS au-delà de la ligne de déclenchement,
        - SMA 50 du bon côté,
        - RR réel (clôture -> TP) au moins égal au RR minimum, sinon on attend un retest.
   3. Entrée : contrat Multipliers (MULTUP / MULTDOWN) avec SL et TP côté serveur.
-  4. Break-even : quand une bougie H1 clôture par le corps au-delà du niveau BE.
+  4. Break-even : quand une bougie (H1 ou M15) clôture par le corps au-delà du niveau BE.
   5. Règles de la semaine : 3 trades max ; 2 gagnants ou 2 perdants = semaine finie.
   6. Notifications Telegram à chaque étape.
 
@@ -42,6 +42,7 @@ import websocket  # paquet "websocket-client"
 API_REST = "https://api.derivws.com"
 WS_PUBLIC = "wss://api.derivws.com/trading/v1/options/ws/public"
 H1 = 3600
+UNITES = {"H1": 3600, "M15": 900}
 FICHIER_PLANS = "plans.json"
 FICHIER_ETAT = "etat_bot.json"
 
@@ -128,17 +129,17 @@ class Connexion:
 
 
 # ---------------------------------------------------------------- DONNÉES
-def bougies_h1(symbole, nombre=200):
-    """Bougies H1 CLÔTURÉES (la bougie en cours est retirée)."""
+def bougies_h1(symbole, nombre=200, gran=H1):
+    """Bougies CLÔTURÉES de l'unité demandée (la bougie en cours est retirée)."""
     c = Connexion(WS_PUBLIC)
     try:
         rep = c.envoyer({"ticks_history": symbole, "style": "candles",
-                         "granularity": H1, "count": nombre + 1, "end": "latest"})
+                         "granularity": gran, "count": nombre + 1, "end": "latest"})
     finally:
         c.fermer()
     bougies = [{"t": int(b["epoch"]), "o": float(b["open"]), "h": float(b["high"]),
                 "l": float(b["low"]), "c": float(b["close"])} for b in rep.get("candles", [])]
-    return [b for b in bougies if b["t"] + H1 <= maintenant()]
+    return [b for b in bougies if b["t"] + gran <= maintenant()]
 
 
 LISTE_ANALYSE = ["1HZ10V", "R_50", "R_75", "frxEURUSD", "frxGBPUSD", "frxAUDUSD"]
@@ -147,18 +148,18 @@ D1 = 86400
 
 def exporter_bougies():
     """
-    Enregistre les bougies D1 et H1 des indices surveillés dans donnees/,
+    Enregistre les bougies D1, H4, H1 et M15 des actifs surveillés dans donnees/,
     pour que Claude puisse faire ses analyses automatiques depuis GitHub.
-    Les D1 sont rafraîchies une fois par heure, les H1 à chaque passage.
+    Chaque fichier est rafraîchi une fois par heure.
     """
     os.makedirs("donnees", exist_ok=True)
     c = Connexion(WS_PUBLIC)
     try:
         for sym in LISTE_ANALYSE:
-            for nom_tf, gran, nb in (("H1", H1, 300), ("D1", D1, 300)):
+            for nom_tf, gran, nb in (("H1", H1, 300), ("D1", D1, 300), ("H4", 14400, 300), ("M15", 900, 300)):
                 chemin = f"donnees/{sym}_{nom_tf}.json"
-                if nom_tf == "D1" and maintenant() - lire_json(chemin, {}).get("maj", 0) < 3000:
-                    continue
+                if maintenant() - lire_json(chemin, {}).get("maj", 0) < 3000:
+                    continue  # une mise à jour par heure suffit pour l'analyse
                 try:
                     rep = c.envoyer({"ticks_history": sym, "style": "candles", "granularity": gran,
                                      "count": nb, "end": "latest"})
@@ -195,8 +196,9 @@ def verifier_annulation(plan, bougies):
     niveau = plan.get("annulation")
     if niveau is None:
         return False
+    g = UNITES.get(plan.get("unite", "H1"), H1)
     for b in bougies:
-        if b["t"] + H1 <= plan["cree_ts"]:
+        if b["t"] + g <= plan["cree_ts"]:
             continue
         if plan["sens"] == "achat" and b["l"] <= niveau:
             return True
@@ -207,14 +209,14 @@ def verifier_annulation(plan, bougies):
 
 def evaluer_entree(plan, bougies, rr_min):
     """
-    Regarde la DERNIÈRE bougie H1 clôturée.
+    Regarde la DERNIÈRE bougie clôturée (H1 ou M15 selon le plan).
     Retourne (decision, raison, details) avec decision dans
     {"entrer", "attendre", "trop_loin"}.
     """
     if len(bougies) < PARAMS["sma"] + 2:
         return "attendre", "pas assez de bougies", {}
     b, prec = bougies[-1], bougies[-2]
-    if b["t"] + H1 <= plan["cree_ts"]:
+    if b["t"] + UNITES.get(plan.get("unite", "H1"), H1) <= plan["cree_ts"]:
         return "attendre", "aucune nouvelle bougie clôturée depuis le plan", {}
     s = sma(bougies, PARAMS["sma"])
     sens, ligne, stop, tp = plan["sens"], plan["ligne"], plan["stop"], plan["tp"]
@@ -249,7 +251,8 @@ def be_valide(position, bougies):
     niveau = position.get("be")
     if niveau is None:
         return False
-    debut = (position["entree_ts"] // H1) * H1  # bougie pendant laquelle on est entré
+    g = UNITES.get(position.get("unite", "H1"), H1)
+    debut = (position["entree_ts"] // g) * g  # bougie pendant laquelle on est entré
     for b in bougies:
         if b["t"] < debut:
             continue
@@ -333,7 +336,8 @@ def multiplicateurs_disponibles(c, symbole, contrat, devise):
 # ---------------------------------------------------------------- TRAITEMENT D'UN PLAN
 def traiter_plan(plan, etat):
     sym, nom = plan["symbole"], plan.get("nom", plan["symbole"])
-    bougies = bougies_h1(sym)
+    unite = plan.get("unite", "H1")
+    bougies = bougies_h1(sym, gran=UNITES.get(unite, H1))
     if not bougies:
         print(f"{nom} : pas de données")
         return
@@ -394,7 +398,7 @@ def traiter_plan(plan, etat):
         telegram(f"✅ <b>{nom} — {plan['sens'].upper()} ouvert (DÉMO)</b>\n"
                  f"Entrée ≈ {det['cloture']} | SL {plan['stop']} | TP {plan['tp']} | RR {det['rr']}\n"
                  f"Mise {taille['mise']} $ × {taille['multiplicateur']} | risque {taille['risque']} $\n"
-                 f"BE si clôture H1 au-delà de {plan.get('be')}")
+                 f"BE si clôture {unite} au-delà de {plan.get('be')}")
         return
 
     # ----- position ouverte
@@ -426,7 +430,7 @@ def traiter_plan(plan, etat):
                 c.envoyer({"contract_update": 1, "contract_id": plan["contract_id"],
                            "limit_order": {"stop_loss": nouveau_sl, "take_profit": plan["taille"]["tp"]}})
                 plan["be_fait"] = True
-                telegram(f"🔒 <b>{nom} — break-even</b>\nUne bougie H1 a clôturé au-delà de {plan['be']}. "
+                telegram(f"🔒 <b>{nom} — break-even</b>\nUne bougie {unite} a clôturé au-delà de {plan['be']}. "
                          f"Stop ramené à l'entrée (perte max {nouveau_sl} $ de frais).")
         finally:
             c.fermer()
@@ -453,7 +457,7 @@ def main():
         if plan.get("statut") == "en_attente" and not plan.get("notifie") and not SIMULATION:
             fleche = "🟢 ACHAT" if plan["sens"] == "achat" else "🔴 VENTE"
             telegram(f"🧠 <b>Nouveau plan de Claude — {plan.get('nom', plan['symbole'])}</b>\n"
-                     f"{fleche} si clôture H1 {'au-dessus' if plan['sens'] == 'achat' else 'en dessous'} de {plan['ligne']}\n"
+                     f"{fleche} si clôture {plan.get('unite', 'H1')} {'au-dessus' if plan['sens'] == 'achat' else 'en dessous'} de {plan['ligne']}\n"
                      f"SL {plan['stop']} | TP {plan['tp']} | BE {plan.get('be')} | annulation {plan.get('annulation')}\n\n"
                      f"{plan.get('analyse', '')}")
             plan["notifie"] = True

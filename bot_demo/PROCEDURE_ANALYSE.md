@@ -17,6 +17,7 @@ Cette procédure est suivie à chaque lancement programmé. Tout se fait en fran
    - lancer `python graphique.py <symbole> H1 --nb 150`, repérer l'impulsion mère, puis relancer avec `--fibo <début> <fin>` ;
    - H1 : zone 0,5-0,618 + ancienne zone de réaction (clôtures), SMA 50 du bon côté, le prix doit être en retracement (pas en pleine impulsion) ;
    - stop derrière le dernier pic/creux, TP à RR 3 sans dépasser la zone D1 visée, niveau BE = dernier creux/sommet du retracement, niveau d'annulation = zone suivante.
+   - Si D1 -> H1 ne donne rien : refaire la même analyse en H4 -> M15 (`python graphique.py <symbole> H4 --nb 200`, puis `M15 --nb 200`, Fibonacci sur l'impulsion mère en M15). Plan avec "unite": "M15".
    - Si et seulement si toutes les cases sont cochées : ajouter le plan dans `plans.json` (format décrit dans METHODE_ALMOU.md, `cree_ts` = epoch actuel, `analyse` rédigée en français, clair et court).
 5. Ajouter en haut de `bot_demo/journal_analyses.md` un court compte rendu daté (heure du Niger) : pour chaque indice, la décision et la raison en une ou deux lignes.
 6. Enregistrer et pousser : `git add bot_demo/plans.json bot_demo/journal_analyses.md`, message « analyse Claude <date> », puis `git pull --rebase` et `git push`. Ne pousser que ces fichiers.

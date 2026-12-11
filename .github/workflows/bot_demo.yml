@@ -2,7 +2,7 @@ name: Bot demo (execution des plans)
 
 on:
   schedule:
-    - cron: '3,33 * * * *'   # toutes les 30 min (les bougies H1 cloturent a l'heure pile)
+    - cron: '3,18,33,48 * * * *'   # toutes les 15 min (bougies H1 et M15)
   workflow_dispatch:
     inputs:
       test:

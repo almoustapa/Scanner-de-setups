@@ -17,6 +17,13 @@ Toutes les cases sont obligatoires. Dans le doute, PAS de plan.
 - Si le prix est déjà dans la zone visée, ou au milieu d'un range sans direction : PAS de plan.
 - Le Fibonacci ne se trace JAMAIS en D1.
 
+## 2 bis. Deuxième combinaison : H4 puis M15
+- Si la combinaison D1 -> H1 ne donne RIEN sur un actif, essayer H4 -> M15.
+- H4 joue le rôle du D1 : tendance de fond, zone de départ, zone visée (au moins 2 réactions sur les clôtures).
+- M15 joue le rôle du H1 : Fibonacci sur l'impulsion mère en M15, zone 0,5-0,618 + ancienne zone de réaction, SMA 50 du bon côté, englobante par le corps.
+- Le plan porte alors "unite": "M15" (sinon "unite": "H1"). Le TP ne dépasse pas la zone H4 visée.
+- Mêmes règles de risque, de BE et d'annulation.
+
 ## 3. H1 : la configuration
 - Jamais d'entrée pendant une impulsion : on attend le retracement.
 - Fibonacci tracé sur l'IMPULSION MÈRE en H1 (du début à la fin de l'impulsion qui a précédé le retracement).
@@ -42,6 +49,7 @@ Toutes les cases sont obligatoires. Dans le doute, PAS de plan.
 {"id": "R_25-AAAA-MM-JJ", "nom": "Volatility 25 (V25)", "symbole": "R_25",
  "sens": "achat" | "vente", "ligne": <ligne de déclenchement>, "stop": ..., "tp": ...,
  "be": <niveau BE>, "annulation": <zone qui annule>, "rr_min": 3.0, "risque_pct": 1.5,
+ "unite": "H1" | "M15",
  "statut": "en_attente", "cree_ts": <epoch actuel>, "analyse": "<explication en français>"}
 ```
 - Un seul plan actif par indice. Ne jamais modifier un plan "ouvert".
