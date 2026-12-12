@@ -2,6 +2,14 @@
 
 Le plus récent en haut.
 
+## 12/12/2026 12:45 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 12/12 à 12:41). Journée non bloquée (`etat_bot.json` vide).
+- Plans existants V25 (achat) et V50 (vente) : en attente depuis environ 13 h 30 (moins de 72 h), toujours valables, laissés tels quels. Aucun plan expiré ni annulé.
+- V10 (1HZ10V) : pas de plan. D1 haussier (creux montants depuis le 18/10) mais la zone visée 9870-9900 est trop proche : avec un stop sous 9757, le RR 3 dépasse la zone D1. En H1, le prix est déjà ressorti de la zone 0,5-0,618 (9766-9781) et reste sous la SMA 50. Essai H4 -> M15 : impulsion M15 peu nette (9757 -> 9809, montée lente) et prix collé à la SMA 50 : dans le doute, pas de plan. À surveiller : retour vers 9777-9783 puis englobante haussière.
+- V50 (R_50) : plan de vente déjà actif, pas d'analyse de nouveau plan.
+- V75 (R_75) : pas de plan. D1 en range entre 39 600 et 44 800 (puis 47 500), prix au milieu (41 362) : pas de direction claire. H4 également en range autour d'une SMA 50 plate.
+- EURUSD, GBPUSD, AUDUSD : marché Forex fermé (samedi), aucun nouveau plan.
+
 ## 12/12/2026 07:41 (Niger) — analyse programmée
 - Dossier `bot_demo/donnees/` absent (ni en local ni sur GitHub) : aucune analyse possible, aucun plan créé. Rien n'a été inventé.
 - Journée non bloquée (`etat_bot.json` vide).
