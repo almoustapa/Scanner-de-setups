@@ -3,6 +3,10 @@
 Cette procédure est suivie à chaque lancement programmé. Tout se fait en français.
 
 ## Étapes
+0. Rafraîchir les données (la planification automatique de GitHub n'est pas fiable) :
+   - lancer l'export : `gh api -X POST repos/almoustapa/Scanner-de-setups/actions/workflows/bot_demo.yml/dispatches -f ref=main -f 'inputs[export]=true'` ;
+   - attendre la fin de l'exécution (vérifier toutes les 30 s avec `gh api "repos/almoustapa/Scanner-de-setups/actions/workflows/bot_demo.yml/runs?per_page=1" --jq '.workflow_runs[0]|.status+" "+(.conclusion//"")'`, 6 minutes au maximum) ;
+   - puis `git pull --rebase` pour récupérer `bot_demo/donnees/`. Si l'export échoue, le noter dans le journal et analyser avec les données déjà présentes, à condition qu'elles aient moins de 3 heures (champ `maj`) ; sinon, pas de plan.
 1. Lire `bot_demo/METHODE_ALMOU.md` en entier. Ces règles priment sur tout le reste.
 2. Lire `bot_demo/etat_bot.json` (clé = date du jour, heure du Niger) : si la journée est bloquée (2 gagnants, 2 perdants ou 3 trades), ne créer AUCUN plan. Noter seulement l'analyse dans le journal.
 3. Lire `bot_demo/plans.json` :

@@ -13,6 +13,10 @@ on:
         description: 'Simulation : evalue les plans sans trader'
         type: boolean
         default: false
+      export:
+        description: 'Export : telecharge seulement les bougies pour les analyses de Claude (aucun trade)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -48,6 +52,7 @@ jobs:
           ARGS=""
           if [ "${{ inputs.test }}" = "true" ]; then ARGS="--test"; fi
           if [ "${{ inputs.simulation }}" = "true" ]; then ARGS="--simulation"; fi
+          if [ "${{ inputs.export }}" = "true" ]; then ARGS="--export"; fi
           python bot_demo.py $ARGS
 
       - name: Enregistrer les plans et l'etat

@@ -27,6 +27,7 @@ GARDE-FOUS DÉMO (le bot s'arrête si l'un d'eux échoue) :
 Options :
   --simulation : analyse les plans et affiche ce qui serait fait, sans trader.
   --test       : envoie un message Telegram de test et vérifie la connexion démo.
+  --export     : télécharge seulement les bougies dans donnees/ (aucun compte, aucun trade).
 """
 
 import json
@@ -59,6 +60,7 @@ PARAMS = {
 
 SIMULATION = "--simulation" in sys.argv
 TEST = "--test" in sys.argv
+EXPORT = "--export" in sys.argv
 
 
 # ---------------------------------------------------------------- OUTILS
@@ -147,7 +149,7 @@ LISTE_ANALYSE = ["1HZ10V", "R_50", "R_75", "frxEURUSD", "frxGBPUSD", "frxAUDUSD"
 D1 = 86400
 
 
-def exporter_bougies():
+def exporter_bougies(forcer=False):
     """
     Enregistre les bougies D1, H4, H1 et M15 des actifs surveillés dans donnees/,
     pour que Claude puisse faire ses analyses automatiques depuis GitHub.
@@ -159,7 +161,7 @@ def exporter_bougies():
         for sym in LISTE_ANALYSE:
             for nom_tf, gran, nb in (("H1", H1, 300), ("D1", D1, 300), ("H4", 14400, 300), ("M15", 900, 300)):
                 chemin = f"donnees/{sym}_{nom_tf}.json"
-                if maintenant() - lire_json(chemin, {}).get("maj", 0) < 3000:
+                if not forcer and maintenant() - lire_json(chemin, {}).get("maj", 0) < 3000:
                     continue  # une mise à jour par heure suffit pour l'analyse
                 try:
                     rep = c.envoyer({"ticks_history": sym, "style": "candles", "granularity": gran,
@@ -439,6 +441,10 @@ def traiter_plan(plan, etat):
 
 # ---------------------------------------------------------------- PROGRAMME PRINCIPAL
 def main():
+    if EXPORT:
+        exporter_bougies(forcer=True)
+        print("Export des bougies terminé :", sorted(os.listdir("donnees")))
+        return
     if TEST:
         telegram("🤖 Test du bot démo : message reçu.")
         c, compte = connexion_demo()
