@@ -13,16 +13,18 @@
       "annulation": 3038.0,
       "rr_min": 3.0,
       "risque_pct": 1.5,
-      "statut": "en_attente",
+      "statut": "annule",
       "cree_ts": 1797027134,
-      "analyse": "D1 haussier, zone visée 3160 (résistance). Fibonacci H1 sur l'impulsion 3018 -> 3156 : zone 0,5-0,618 = 3071-3087, ligne de range 3077,6. Prix sous la zone (dépassement). Entrée sur englobante H1 qui clôture au-dessus de 3077,6 avec prix au-dessus de la SMA 50. Annulé si le prix touche 3038 (creux du 10 déc)."
+      "analyse": "D1 haussier, zone visée 3160 (résistance). Fibonacci H1 sur l'impulsion 3018 -> 3156 : zone 0,5-0,618 = 3071-3087, ligne de range 3077,6. Prix sous la zone (dépassement). Entrée sur englobante H1 qui clôture au-dessus de 3077,6 avec prix au-dessus de la SMA 50. Annulé si le prix touche 3038 (creux du 10 déc).",
+      "notifie": true,
+      "ferme_le": 1797078661
     },
     {
       "id": "V50-2026-12-11",
       "nom": "Volatility 50 (V50)",
       "symbole": "R_50",
       "sens": "vente",
-      "ligne": 80.40,
+      "ligne": 80.4,
       "stop": 81.23,
       "tp": 76.03,
       "be": 79.34,
@@ -31,7 +33,9 @@
       "risque_pct": 1.5,
       "statut": "en_attente",
       "cree_ts": 1797027134,
-      "analyse": "D1 baissier sous la SMA 50, zone visée 73-75. H1 : zone d'accumulation 80,40-82,79, sommets descendants, prix sous la SMA 50. Fausse cassure le 11 déc (retour dans le range). Entrée sur englobante H1 baissière qui clôture sous 80,40. Annulé si le prix casse le haut du range (82,79)."
+      "analyse": "D1 baissier sous la SMA 50, zone visée 73-75. H1 : zone d'accumulation 80,40-82,79, sommets descendants, prix sous la SMA 50. Fausse cassure le 11 déc (retour dans le range). Entrée sur englobante H1 baissière qui clôture sous 80,40. Annulé si le prix casse le haut du range (82,79).",
+      "notifie": true,
+      "derniere_bougie_vue": 1797073200
     }
   ]
 }
