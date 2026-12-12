@@ -2,6 +2,14 @@
 
 Le plus récent en haut.
 
+## 12/12/2026 20:45 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 12/12 à 20:41). Journée non bloquée (`etat_bot.json` vide).
+- Plan V50 (vente, ligne 80,40) : en attente depuis environ 21 h (moins de 72 h), laissé tel quel. Plan V25 déjà annulé auparavant. Aucun plan ajouté, annulé ou expiré.
+- V10 (1HZ10V) : pas de plan. D1 haussier mais la zone visée 9870-9890 reste trop proche pour un RR 3 avec un stop sous 9757. En H1 et en M15, le prix (9788) est sous la SMA 50 et oscille dans un petit range 9781-9815 sans impulsion nette : pas de configuration d'achat.
+- V50 (R_50) : plan de vente déjà actif, pas de nouveau plan.
+- V75 (R_75) : pas de plan. D1 toujours en range entre 39 600 et 44 800, sans direction claire. En H4/H1 les sommets descendent (44 650 -> 41 770) mais le prix (40 820) est déjà tout près du support 39 600-40 400 : pas de place pour un RR 3 en vente.
+- EURUSD, GBPUSD, AUDUSD : marché Forex fermé (samedi), aucun nouveau plan.
+
 ## 12/12/2026 12:45 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 12/12 à 12:41). Journée non bloquée (`etat_bot.json` vide).
 - Plans existants V25 (achat) et V50 (vente) : en attente depuis environ 13 h 30 (moins de 72 h), toujours valables, laissés tels quels. Aucun plan expiré ni annulé.
