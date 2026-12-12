@@ -68,6 +68,9 @@ def maintenant():
     return int(time.time())
 
 
+NIGER = dt.timezone(dt.timedelta(hours=1))
+
+
 def semaine_iso(ts=None):
     """Clé de la PÉRIODE de comptage : la journée, à l'heure du Niger (UTC+1)."""
     d = dt.datetime.fromtimestamp(ts or maintenant(), dt.timezone.utc) + dt.timedelta(hours=1)
@@ -91,13 +94,82 @@ def ecrire_json(chemin, donnees):
         json.dump(donnees, f, ensure_ascii=False, indent=2)
 
 
-def telegram(texte):
+def image_plan(plan, bougies, nb=120):
+    """Graphique PNG du plan : bougies, SMA 50 et niveaux (ligne, SL, TP, BE, annulation)."""
+    try:
+        import io
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ImportError:
+        return None
+    if not bougies:
+        return None
+    sma = [None] * len(bougies)
+    for i in range(49, len(bougies)):
+        sma[i] = sum(b["c"] for b in bougies[i - 49:i + 1]) / 50
+    bg, sma = bougies[-nb:], sma[-nb:]
+    fig, ax = plt.subplots(figsize=(11, 6), dpi=90)
+    for i, b in enumerate(bg):
+        coul = "#26a69a" if b["c"] >= b["o"] else "#ef5350"
+        ax.plot([i, i], [b["l"], b["h"]], color=coul, lw=0.8)
+        ax.add_patch(plt.Rectangle((i - 0.35, min(b["o"], b["c"])), 0.7,
+                                   max(abs(b["c"] - b["o"]), 1e-9), color=coul))
+    ax.plot(range(len(bg)), [x if x else float("nan") for x in sma], color="#ff9800", lw=1.2, label="SMA 50")
+    niveaux = [("Ligne d'entrée", plan.get("ligne"), "#2962ff", "-"),
+               ("SL", plan.get("stop"), "#d50000", "--"),
+               ("TP", plan.get("tp"), "#00c853", "--"),
+               ("BE", plan.get("be"), "#9e9e9e", ":"),
+               ("Annulation", plan.get("annulation"), "#000000", "-.")]
+    for lib, val, coul, style in niveaux:
+        if val is None:
+            continue
+        ax.axhline(val, color=coul, ls=style, lw=1.1)
+        ax.text(len(bg) + 0.5, val, f" {lib} {val}", color=coul, va="center", fontsize=8)
+    if plan.get("entree"):
+        ax.axhline(plan["entree"], color="#2962ff", lw=0.8, alpha=0.5)
+    ax.set_xlim(-1, len(bg) + 20)
+    pas = max(1, len(bg) // 8)
+    ax.set_xticks(range(0, len(bg), pas))
+    ax.set_xticklabels([dt.datetime.fromtimestamp(bg[i]["t"], NIGER).strftime("%d/%m %Hh")
+                        for i in range(0, len(bg), pas)], fontsize=8)
+    ax.set_title(f"{plan.get('nom', plan.get('symbole'))} — {plan.get('unite', 'H1')} — "
+                 f"{dt.datetime.now(NIGER).strftime('%d/%m/%Y %H:%M')} (heure du Niger)")
+    ax.grid(alpha=0.2)
+    ax.legend(loc="upper left", fontsize=8)
+    fig.tight_layout()
+    tampon = io.BytesIO()
+    fig.savefig(tampon, format="png")
+    plt.close(fig)
+    return tampon.getvalue()
+
+
+def telegram(texte, plan=None, bougies=None):
+    """Envoie un message ; avec plan et bougies, envoie aussi la capture du graphique."""
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     chat = os.environ.get("TELEGRAM_CHAT_ID")
     print("[TELEGRAM]", texte.replace("\n", " | "))
+    image = None
+    if plan is not None and bougies:
+        try:
+            image = image_plan(plan, bougies)
+        except Exception as e:  # le message part même si le graphique échoue
+            print("Erreur graphique :", e)
+        if image and SIMULATION:
+            with open(f"capture_{plan.get('id', 'plan')}.png", "wb") as f:
+                f.write(image)
     if not token or not chat or SIMULATION:
         return
     try:
+        if image and len(texte) <= 1000:
+            requests.post(f"https://api.telegram.org/bot{token}/sendPhoto",
+                          data={"chat_id": chat, "caption": texte, "parse_mode": "HTML"},
+                          files={"photo": ("graphique.png", image, "image/png")}, timeout=30)
+            return
+        if image:
+            requests.post(f"https://api.telegram.org/bot{token}/sendPhoto",
+                          data={"chat_id": chat}, files={"photo": ("graphique.png", image, "image/png")},
+                          timeout=30)
         requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
                       data={"chat_id": chat, "text": texte, "parse_mode": "HTML"},
                       timeout=20)
@@ -350,7 +422,7 @@ def traiter_plan(plan, etat):
         if verifier_annulation(plan, bougies):
             plan["statut"] = "annule"
             plan["ferme_le"] = maintenant()
-            telegram(f"❌ <b>{nom} — plan annulé</b>\nLe prix a atteint la zone d'annulation ({plan['annulation']}) avant l'entrée.")
+            telegram(f"❌ <b>{nom} — plan annulé</b>\nLe prix a atteint la zone d'annulation ({plan['annulation']}) avant l'entrée.", plan, bougies)
             return
         derniere = bougies[-1]["t"]
         if plan.get("derniere_bougie_vue") == derniere:
@@ -361,20 +433,20 @@ def traiter_plan(plan, etat):
         decision, raison, det = evaluer_entree(plan, bougies, rr_min)
         print(f"{nom} : {decision} — {raison}")
         if decision == "trop_loin":
-            telegram(f"⏳ <b>{nom}</b> : {raison}.")
+            telegram(f"⏳ <b>{nom}</b> : {raison}.", plan, bougies)
             return
         if decision != "entrer":
             return
 
         bloquee, pourquoi = semaine_bloquee(etat)
         if bloquee:
-            telegram(f"🛑 <b>{nom}</b> : confirmation vue, mais {pourquoi}. Pas d'entrée.")
+            telegram(f"🛑 <b>{nom}</b> : confirmation vue, mais {pourquoi}. Pas d'entrée.", plan, bougies)
             return
 
         contrat = "MULTUP" if plan["sens"] == "achat" else "MULTDOWN"
         if SIMULATION:
             telegram(f"🧪 SIMULATION <b>{nom}</b> : j'entrerais en {plan['sens']} à {det['cloture']} "
-                     f"(SL {plan['stop']}, TP {plan['tp']}, RR {det['rr']}).")
+                     f"(SL {plan['stop']}, TP {plan['tp']}, RR {det['rr']}).", plan, bougies)
             return
 
         c, compte = connexion_demo()
@@ -401,7 +473,7 @@ def traiter_plan(plan, etat):
         telegram(f"✅ <b>{nom} — {plan['sens'].upper()} ouvert (DÉMO)</b>\n"
                  f"Entrée ≈ {det['cloture']} | SL {plan['stop']} | TP {plan['tp']} | RR {det['rr']}\n"
                  f"Mise {taille['mise']} $ × {taille['multiplicateur']} | risque {taille['risque']} $\n"
-                 f"BE si clôture {unite} au-delà de {plan.get('be')}")
+                 f"BE si clôture {unite} au-delà de {plan.get('be')}", plan, bougies)
         return
 
     # ----- position ouverte
@@ -425,7 +497,7 @@ def traiter_plan(plan, etat):
                     sem["perdants"] += 1
                     issue = "🔻 stop touché"
                 telegram(f"<b>{nom} — trade terminé</b>\n{issue} : {profit:+.2f} $\n"
-                         f"Aujourd'hui : {sem['trades']} trade(s), {sem['gagnants']} gagnant(s), {sem['perdants']} perdant(s)")
+                         f"Aujourd'hui : {sem['trades']} trade(s), {sem['gagnants']} gagnant(s), {sem['perdants']} perdant(s)", plan, bougies)
                 return
             if not plan.get("be_fait") and be_valide(plan, bougies):
                 commission = float(poc.get("commission") or 0)
@@ -434,9 +506,18 @@ def traiter_plan(plan, etat):
                            "limit_order": {"stop_loss": nouveau_sl, "take_profit": plan["taille"]["tp"]}})
                 plan["be_fait"] = True
                 telegram(f"🔒 <b>{nom} — break-even</b>\nUne bougie {unite} a clôturé au-delà de {plan['be']}. "
-                         f"Stop ramené à l'entrée (perte max {nouveau_sl} $ de frais).")
+                         f"Stop ramené à l'entrée (perte max {nouveau_sl} $ de frais).", plan, bougies)
         finally:
             c.fermer()
+
+
+def bougies_plan(plan):
+    """Bougies de l'unité du plan, pour la capture du nouveau plan (vide en cas d'erreur)."""
+    try:
+        return bougies_h1(plan["symbole"], gran=UNITES.get(plan.get("unite", "H1"), H1))
+    except Exception as e:
+        print("Bougies indisponibles pour la capture :", e)
+        return []
 
 
 # ---------------------------------------------------------------- PROGRAMME PRINCIPAL
@@ -466,7 +547,7 @@ def main():
             telegram(f"🧠 <b>Nouveau plan de Claude — {plan.get('nom', plan['symbole'])}</b>\n"
                      f"{fleche} si clôture {plan.get('unite', 'H1')} {'au-dessus' if plan['sens'] == 'achat' else 'en dessous'} de {plan['ligne']}\n"
                      f"SL {plan['stop']} | TP {plan['tp']} | BE {plan.get('be')} | annulation {plan.get('annulation')}\n\n"
-                     f"{plan.get('analyse', '')}")
+                     f"{plan.get('analyse', '')}", plan, bougies_plan(plan))
             plan["notifie"] = True
         try:
             traiter_plan(plan, etat)
