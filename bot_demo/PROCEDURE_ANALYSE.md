@@ -13,8 +13,9 @@ Cette procédure est suivie à chaque lancement programmé. Tout se fait en fran
    - ne jamais modifier un plan `ouvert` ;
    - un plan `en_attente` depuis plus de 72 h : passer son statut à `expire` ;
    - un plan `en_attente` toujours valable : le laisser tel quel (ne pas le recréer).
-4. Pour chaque actif de `bot_demo/donnees/` sans plan actif — V10 (1s) = 1HZ10V, V50 = R_50, V75 = R_75, EURUSD = frxEURUSD, GBPUSD = frxGBPUSD, AUDUSD = frxAUDUSD :
-   - Forex : marché fermé le week-end (du vendredi 22 h au dimanche 22 h environ, heure UTC) -> pas de nouveau plan Forex pendant la fermeture ; stop exprimé en pips, 20-30 pips en général (plus large accepté sur GBPUSD), toujours derrière le dernier pic ;
+4. Pour chaque actif de `bot_demo/donnees/` sans plan actif — V10 (1s) = 1HZ10V, V25 = R_25, V50 = R_50, V75 = R_75, V100 = R_100, EURUSD = frxEURUSD, GBPUSD = frxGBPUSD, AUDUSD = frxAUDUSD, USDJPY = frxUSDJPY, or XAUUSD = frxXAUUSD :
+   - Forex : marché fermé le week-end (du vendredi 22 h au dimanche 22 h environ, heure UTC) -> pas de nouveau plan Forex pendant la fermeture ; stop exprimé en pips, 20-30 pips en général (plus large accepté sur GBPUSD ; sur USDJPY, 1 pip = 0,01), toujours derrière le dernier pic ;
+   - Or (XAUUSD) : même fermeture le week-end que le Forex ; stop exprimé en dollars, toujours derrière le dernier pic ;
    - installer matplotlib si besoin (`pip install matplotlib --break-system-packages`) ;
    - depuis `bot_demo/`, lancer `python graphique.py <symbole> D1 --nb 200` puis regarder l'image ;
    - D1 : tendance de fond, zone de départ, zone visée (au moins 2 réactions sur les clôtures). Pas de direction claire ou prix déjà dans la zone visée -> pas de plan ;
