@@ -2,6 +2,16 @@
 
 Le plus récent en haut.
 
+## 13/12/2026 20:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 13/12 à 20:41). Journée non bloquée (`etat_bot.json` vide).
+- Plan V50 (vente, ligne 80,40) : en attente depuis environ 45 h (moins de 72 h), laissé tel quel. Le prix (77,16) poursuit sa baisse sans déclenchement et se rapproche du TP (76,03) ; pas d'annulation (82,79 non touché). Aucun plan ajouté, annulé ou expiré.
+- V10 (1HZ10V) : pas de plan. Le prix (9815) est en pleine impulsion haussière depuis 9757 et approche la zone visée 9845-9887 : pas de retracement, RR 3 impossible.
+- V25 (R_25) : pas de plan. D1 toujours en consolidation 3017-3158 ; en H1 le prix (3108) est en impulsion depuis 3064, sous la résistance 3117-3124 : pas de retracement exploitable.
+- V50 (R_50) : plan de vente déjà actif, pas de nouveau plan.
+- V75 (R_75) : pas de plan. D1 en range 39 600-44 800, prix au milieu (42 890). En H1, léger repli après l'impulsion 40 700 -> 43 780, mais la zone 0,5-0,618 (41 880-42 240) n'est pas atteinte et la direction D1 reste floue.
+- V100 (R_100) : pas de plan. D1 baissier mais le prix (503) remonte en H1 au-dessus de la SMA 50 : signaux contradictoires.
+- EURUSD, GBPUSD, AUDUSD, USDJPY, XAUUSD : marché fermé (dimanche, réouverture vers 23 h heure du Niger), aucun nouveau plan.
+
 ## 13/12/2026 12:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 13/12 à 12:40). Journée non bloquée (`etat_bot.json` vide).
 - Plan V50 (vente, ligne 80,40) : en attente depuis environ 37 h (moins de 72 h), laissé tel quel. Le prix est descendu à 78,06 sans que l'entrée soit déclenchée ; la zone visée 73-75 n'est pas encore atteinte, donc pas d'annulation. Le bot n'entrera que si le RR 3 reste possible. Aucun plan ajouté, annulé ou expiré.
