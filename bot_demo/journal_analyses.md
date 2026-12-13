@@ -2,6 +2,16 @@
 
 Le plus récent en haut.
 
+## 13/12/2026 07:45 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 13/12 à 07:41). Journée non bloquée (`etat_bot.json` vide).
+- Plan V50 (vente, ligne 80,40) : en attente depuis environ 32 h (moins de 72 h), laissé tel quel. Aucun plan ajouté, annulé ou expiré.
+- V10 (1HZ10V) : pas de plan. D1 haussier mais la zone visée (9845 puis 9887) n'a qu'une seule réaction. En H1/M15, le prix (9804) est en pleine impulsion depuis 9740 : pas d'entrée pendant une impulsion, et un stop sous 9740 ne laisse pas un RR 3 avant 9845.
+- V25 (R_25) : pas de plan. D1 haussier mais en consolidation 3017-3158 depuis une semaine. H1 en range autour d'une SMA 50 plate ; la zone 0,5-0,618 de l'impulsion 3028 -> 3099 (3055-3064) se trouve sous la SMA 50, donc SMA du mauvais côté. H4 -> M15 : même range, rien de net.
+- V50 (R_50) : plan de vente déjà actif, pas de nouveau plan.
+- V75 (R_75) : pas de plan. D1 toujours en range 39 600-44 800, H4 en range autour d'une SMA 50 plate, prix au milieu (42 140).
+- V100 (R_100) : pas de plan. D1 baissier (sommets descendants, sous la SMA 50) mais fort rebond de 347 à 524 : direction douteuse. H1 et H4 en range 467-524 sans structure claire.
+- EURUSD, GBPUSD, AUDUSD, USDJPY, XAUUSD : marché fermé (dimanche), aucun nouveau plan.
+
 ## 12/12/2026 20:45 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 12/12 à 20:41). Journée non bloquée (`etat_bot.json` vide).
 - Plan V50 (vente, ligne 80,40) : en attente depuis environ 21 h (moins de 72 h), laissé tel quel. Plan V25 déjà annulé auparavant. Aucun plan ajouté, annulé ou expiré.
