@@ -267,6 +267,69 @@ def est_englobante(prec, b, sens):
     return haut_b >= haut_p and bas_b <= bas_p and (haut_b - bas_b) > (haut_p - bas_p)
 
 
+def corps(b):
+    return abs(b["c"] - b["o"])
+
+
+def dans_le_sens(b, sens):
+    return b["c"] > b["o"] if sens == "achat" else b["c"] < b["o"]
+
+
+def au_dela(prix, ligne, sens):
+    return prix > ligne if sens == "achat" else prix < ligne
+
+
+def est_etoile(b1, b2, b3, sens):
+    """Étoile du matin (achat) / du soir (vente) : grande bougie contraire, petite bougie
+    d'indécision, puis grande bougie dans le sens qui reprend au moins la moitié de la première."""
+    c1, c2, c3 = corps(b1), corps(b2), corps(b3)
+    if c1 <= 0 or c3 <= 0:
+        return False
+    contraire = "vente" if sens == "achat" else "achat"
+    if not (dans_le_sens(b1, contraire) and dans_le_sens(b3, sens)):
+        return False
+    if c2 > 0.5 * min(c1, c3):
+        return False
+    milieu = (b1["o"] + b1["c"]) / 2
+    return au_dela(b3["c"], milieu, sens)
+
+
+def est_succession(bougies, ligne, sens, corps_moyen):
+    """2 à 3 bougies successives dans le sens du plan, aux corps francs (pas des bougies
+    d'hésitation), qui traversent la ligne : la première ouvre avant la ligne, la dernière
+    clôture au-delà."""
+    for n in (2, 3):
+        groupe = bougies[-n:]
+        if len(groupe) < n:
+            continue
+        if not all(dans_le_sens(b, sens) for b in groupe):
+            continue
+        if not all(corps(b) >= 0.5 * corps_moyen and corps(b) >= 0.4 * (b["h"] - b["l"]) for b in groupe):
+            continue
+        if au_dela(groupe[0]["o"], ligne, sens):
+            continue  # la série doit partir d'avant la ligne
+        if au_dela(groupe[-1]["c"], ligne, sens):
+            return n
+    return 0
+
+
+def confirmation(bougies, ligne, sens):
+    """Nom de la confirmation trouvée sur la dernière bougie clôturée, ou None.
+    Valides (ebook, chapitre 7) : englobante, étoile du matin/du soir,
+    succession de 2 à 3 bougies qui cassent la zone par leurs corps."""
+    b = bougies[-1]
+    if est_englobante(bougies[-2], b, sens):
+        return "englobante"
+    if len(bougies) >= 3 and est_etoile(bougies[-3], bougies[-2], b, sens):
+        return "étoile du matin" if sens == "achat" else "étoile du soir"
+    recentes = bougies[-23:-3]
+    corps_moyen = sum(corps(x) for x in recentes) / max(len(recentes), 1)
+    n = est_succession(bougies, ligne, sens, corps_moyen)
+    if n:
+        return f"succession de {n} bougies"
+    return None
+
+
 def verifier_annulation(plan, bougies):
     """Vrai si une bougie clôturée depuis la création du plan a atteint le niveau d'annulation."""
     niveau = plan.get("annulation")
@@ -308,18 +371,19 @@ def evaluer_entree(plan, bougies, rr_min):
         if not b["c"] < s:
             return "attendre", f"clôture au-dessus de la SMA 50 ({s:.4f})", {}
 
-    if not est_englobante(prec, b, sens):
-        return "attendre", "clôture au-delà de la ligne mais pas d'englobante", {}
+    motif = confirmation(bougies, ligne, sens)
+    if not motif:
+        return "attendre", "clôture au-delà de la ligne mais pas de bougie de confirmation", {}
 
     risque = abs(b["c"] - stop)
     gain = abs(tp - b["c"])
     if risque <= 0 or (sens == "achat" and not (stop < b["c"] < tp)) or (sens == "vente" and not (tp < b["c"] < stop)):
         return "attendre", "clôture hors de la fourchette stop/TP", {}
     rr = gain / risque
-    details = {"cloture": b["c"], "rr": round(rr, 2), "sma": s, "bougie": b["t"]}
-    if rr < rr_min:
-        return "trop_loin", f"englobante trop loin de la zone (RR {rr:.2f} < {rr_min}) : on attend un retest", details
-    return "entrer", f"englobante confirmée, RR {rr:.2f}", details
+    details = {"cloture": b["c"], "rr": round(rr, 2), "sma": s, "bougie": b["t"], "motif": motif}
+    if rr < rr_min - 0.01:
+        return "trop_loin", f"{motif} trop loin de la zone (RR {rr:.2f} < {rr_min}) : on attend un retest", details
+    return "entrer", f"{motif} confirmée, RR {rr:.2f}", details
 
 
 def be_valide(position, bougies):
@@ -472,7 +536,7 @@ def traiter_plan(plan, etat):
         sem = etat["semaines"][semaine_iso()]
         sem["trades"] += 1
         telegram(f"✅ <b>{nom} — {plan['sens'].upper()} ouvert (DÉMO)</b>\n"
-                 f"Entrée ≈ {det['cloture']} | SL {plan['stop']} | TP {plan['tp']} | RR {det['rr']}\n"
+                 f"Confirmation : {det.get('motif')}\nEntrée ≈ {det['cloture']} | SL {plan['stop']} | TP {plan['tp']} | RR {det['rr']}\n"
                  f"Mise {taille['mise']} $ × {taille['multiplicateur']} | risque {taille['risque']} $\n"
                  f"BE si clôture {unite} au-delà de {plan.get('be')}", plan, bougies)
         return
