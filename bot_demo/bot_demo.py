@@ -586,6 +586,32 @@ def bougies_plan(plan):
 
 
 # ---------------------------------------------------------------- PROGRAMME PRINCIPAL
+def resume_analyse(etat):
+    """Envoie sur Telegram le résumé de la dernière analyse de Claude (une seule fois)."""
+    try:
+        texte = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "journal_analyses.md"),
+                     encoding="utf-8").read()
+    except OSError:
+        return
+    blocs = texte.split("\n## ")
+    if len(blocs) < 2:
+        return
+    bloc = blocs[1].strip()
+    titre, _, corps_txt = bloc.partition("\n")
+    if etat.get("derniere_analyse_envoyee") == titre:
+        return
+    if not etat.get("derniere_analyse_envoyee"):
+        etat["derniere_analyse_envoyee"] = titre  # premier passage : pas de rattrapage
+        return
+    lignes = [l[2:] if l.startswith("- ") else l for l in corps_txt.splitlines() if l.strip()]
+    message = f"📋 <b>Analyse de Claude — {titre.split(' — ')[0]}</b>\n\n" + "\n".join("• " + l for l in lignes)
+    message = message.replace("`", "").replace("<", "&lt;").replace("&lt;b>", "<b>").replace("&lt;/b>", "</b>")
+    if len(message) > 3900:
+        message = message[:3900] + "…"
+    telegram(message)
+    etat["derniere_analyse_envoyee"] = titre
+
+
 def main():
     if EXPORT:
         exporter_bougies(forcer=True)
@@ -603,6 +629,8 @@ def main():
 
     donnees = lire_json(FICHIER_PLANS, {"plans": []})
     etat = lire_json(FICHIER_ETAT, {})
+    if not SIMULATION:
+        resume_analyse(etat)
     for plan in donnees.get("plans", []):
         if plan.get("statut") not in ("en_attente", "ouvert"):
             continue
