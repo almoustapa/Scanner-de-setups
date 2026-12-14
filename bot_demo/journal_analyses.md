@@ -2,6 +2,20 @@
 
 Le plus récent en haut.
 
+## 14/12/2026 12:45 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 14/12 à 12:41). Journée non bloquée (`etat_bot.json` vide).
+- Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté.
+- V10 (1HZ10V) : pas de plan. H1 toujours en range 9740-9845 autour d'une SMA 50 plate ; en H4, la zone visée 9845-9887 reste trop proche pour un RR 3.
+- V25 (R_25) : pas de plan. D1 en consolidation 3017-3158 ; en H1 le prix (3057) redescend dans le range 3028-3124, sous la SMA 50 : pas de direction nette.
+- V50 (R_50) : pas de plan. Le prix (74,22) est dans la zone visée D1 73-75.
+- V75 (R_75) : pas de plan. D1 en range 39 600-44 800 ; le prix (44 160) est en pleine impulsion haussière H1 et touche le haut du range D1 (44 650-44 790).
+- V100 (R_100) : pas de plan. D1 baissier ; le prix a cassé le range H4 (472-524) et est en pleine impulsion baissière (plus bas 454) : on attend un retracement.
+- EURUSD : pas de plan. D1 baissier, prix sur ses plus bas (1,0757) en légère cassure, sans retracement H1 ni zone visée repérable en dessous.
+- GBPUSD : pas de plan. D1 baissier, le prix (1,2881) casse le support 1,2900-1,2920 en impulsion, pas de retracement.
+- AUDUSD : pas de plan. D1 baissier, prix sur ses plus bas (0,6491) en impulsion, pas de retracement.
+- USDJPY : pas de plan. D1 haussier ; le prix a cassé la résistance 161,70-161,74 et est en pleine impulsion (161,95) : on attend le retest et la zone de mèches.
+- XAUUSD : pas de plan. D1 baissier ; le retracement H1 (3748) est déjà reparti à la baisse (3690) : entrée trop tard, RR 3 impossible avant la zone 3630-3640.
+
 ## 14/12/2026 07:45 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 14/12 à 07:41). Journée non bloquée (`etat_bot.json` vide).
 - Plan V50 (vente, ligne 80,40) : ANNULÉ. Le prix est descendu jusqu'à 75,53 (au-delà du TP 76,03, dans la zone visée 73-75) sans déclenchement de l'entrée : la zone suivante a été atteinte avant l'entrée. Aucun plan ajouté ni expiré.
