@@ -2,6 +2,20 @@
 
 Le plus récent en haut.
 
+## 14/12/2026 20:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 14/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 14/12).
+- Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté.
+- V10 (1HZ10V) : pas de plan. D1 et H4 haussiers, mais le prix (9858) est en pleine impulsion et arrive sur la zone visée 9866-9907 : RR 3 impossible.
+- V25 (R_25) : pas de plan. D1 en consolidation 3017-3158 ; en H1 le prix (3051) est passé sous le 0,618 de l'impulsion 3028-3119, mais la SMA 50 (3081) est au-dessus du prix : case SMA non cochée pour un achat.
+- V50 (R_50) : pas de plan. Le prix (74,72) est dans la zone visée D1 73-75.
+- V75 (R_75) : pas de plan. D1 en range 39 600-44 800 ; en H4 le prix (44 740) est en pleine impulsion et touche le haut du range.
+- V100 (R_100) : pas de plan. D1 baissier ; en H1 le prix (458) est en impulsion baissière sous 470 : le retracement vers le 0,5-0,618 de 506-454 (480-487) n'a pas eu lieu.
+- EURUSD : pas de plan. D1 baissier, prix sur ses plus bas (1,0740) en impulsion, sans retracement ni zone visée en dessous.
+- GBPUSD : pas de plan. D1 baissier, le prix (1,2847) poursuit sa cassure sous 1,2900 en impulsion, pas de retracement.
+- AUDUSD : pas de plan. D1 baissier, prix sur ses plus bas (0,6456) en impulsion, pas de retracement.
+- USDJPY : pas de plan pour l'instant (à surveiller). D1 haussier, cassure de 161,70-161,74 puis retest en cours (mèches vers 161,70) ; zone de mèches au-dessus à 161,95-161,98. Doute : retest d'à peine 2 h, stop d'environ 33 pips et niveau BE qui se confondrait avec la ligne. Si la structure se confirme : achat à la cassure par le corps de 161,98, stop sous 161,65, TP RR 3 vers 163,0 (zone visée 162,7-164).
+- XAUUSD : pas de plan. D1 baissier mais H4 en range 3640-3854 ; le retracement H1 au 0,5 (3748) est déjà reparti, le prix (3665) est proche du creux 3642 : entrée trop tard.
+
 ## 14/12/2026 12:45 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 14/12 à 12:41). Journée non bloquée (`etat_bot.json` vide).
 - Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté.
