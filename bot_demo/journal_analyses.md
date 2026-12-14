@@ -2,6 +2,20 @@
 
 Le plus récent en haut.
 
+## 14/12/2026 07:45 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 14/12 à 07:41). Journée non bloquée (`etat_bot.json` vide).
+- Plan V50 (vente, ligne 80,40) : ANNULÉ. Le prix est descendu jusqu'à 75,53 (au-delà du TP 76,03, dans la zone visée 73-75) sans déclenchement de l'entrée : la zone suivante a été atteinte avant l'entrée. Aucun plan ajouté ni expiré.
+- V10 (1HZ10V) : pas de plan. H1 en range 9740-9845 autour d'une SMA 50 plate ; en H4, la zone visée 9845-9887 est trop proche pour un RR 3 avec un stop sous 9740.
+- V25 (R_25) : pas de plan. D1 en consolidation 3017-3158, H1 et H4 en range 3028-3124, prix au milieu (3086) collé à la SMA 50.
+- V50 (R_50) : pas de nouveau plan. Le prix (75,60) est déjà dans la zone visée D1 73-75, en pleine impulsion baissière.
+- V75 (R_75) : pas de plan. D1 en range 39 600-44 800, prix au milieu (42 640) ; H1 et H4 sans structure nette.
+- V100 (R_100) : pas de plan. D1 baissier mais H4 en range 467-524 ; la grosse bougie H1 baissière (474) n'a pas encore cassé par son corps le bas du range (472,5) et le prix est en pleine impulsion.
+- EURUSD : pas de plan. D1 baissier mais prix sur ses plus bas (1,0781) sans zone visée repérable en dessous ; H1 en petit range sous la SMA 50, pas de retracement en cours.
+- GBPUSD : pas de plan. D1 baissier, prix sur le support 1,2900-1,2920 ; le retracement H1 (vers 1,2973) est terminé, le prix stagne sur les plus bas.
+- AUDUSD : pas de plan. D1 baissier, prix sur ses plus bas (0,6516) sans zone visée en dessous ; pas de retracement H1.
+- USDJPY : pas de plan. D1 haussier, mais le retracement H1 (160,97, au 0,5) est déjà reparti : entrée trop tard, stop d'environ 60 pips et prix sous la résistance 161,70-161,74.
+- XAUUSD : pas de plan. D1 baissier ; le retracement H1 a touché le 0,5 (3748) puis est déjà reparti à la baisse (3708) : RR 3 impossible avant la zone 3630-3640.
+
 ## 13/12/2026 20:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 13/12 à 20:41). Journée non bloquée (`etat_bot.json` vide).
 - Plan V50 (vente, ligne 80,40) : en attente depuis environ 45 h (moins de 72 h), laissé tel quel. Le prix (77,16) poursuit sa baisse sans déclenchement et se rapproche du TP (76,03) ; pas d'annulation (82,79 non touché). Aucun plan ajouté, annulé ou expiré.

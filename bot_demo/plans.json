@@ -31,11 +31,12 @@
       "annulation": 82.79,
       "rr_min": 3.0,
       "risque_pct": 1.5,
-      "statut": "en_attente",
+      "statut": "annule",
       "cree_ts": 1797027134,
-      "analyse": "D1 baissier sous la SMA 50, zone visée 73-75. H1 : zone d'accumulation 80,40-82,79, sommets descendants, prix sous la SMA 50. Fausse cassure le 11 déc (retour dans le range). Entrée sur englobante H1 baissière qui clôture sous 80,40. Annulé si le prix casse le haut du range (82,79).",
+      "analyse": "D1 baissier sous la SMA 50, zone visée 73-75. H1 : zone d'accumulation 80,40-82,79, sommets descendants, prix sous la SMA 50. Fausse cassure le 11 déc (retour dans le range). Entrée sur englobante H1 baissière qui clôture sous 80,40. Annulé si le prix casse le haut du range (82,79). — Annulé le 14/12 par Claude : le prix est descendu jusqu'à 75,53, au-delà du TP (76,03) et dans la zone visée 73-75, sans que l'entrée soit déclenchée.",
       "notifie": true,
-      "derniere_bougie_vue": 1797224400
+      "derniere_bougie_vue": 1797224400,
+      "ferme_le": 1797230569
     }
   ]
 }
