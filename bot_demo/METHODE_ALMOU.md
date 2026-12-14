@@ -30,8 +30,8 @@ Toutes les cases sont obligatoires. Dans le doute, PAS de plan.
 - Fibonacci tracé sur l'IMPULSION MÈRE en H1 (du début à la fin de l'impulsion qui a précédé le retracement).
 - Zone d'entrée : entre 0,5 et 0,618, idéalement sur une ancienne zone de réaction (petit range) repérée sur les clôtures.
 - Autre configuration valable : cassure d'une zone d'accumulation dans le sens de la tendance.
-- Cassure puis retest (règle d'Almou, 14/12) : un support cassé devient résistance (et l'inverse). Almou N'ENTRE PAS au retest de l'ancien niveau. Après le retest, il repère la petite zone de MÈCHES qui s'est formée juste sous le niveau cassé (au-dessus pour un achat). La "ligne" du plan = le bout de ces mèches. Entrée quand le prix casse ces mèches par le corps ; stop au-dessus de la dernière zone de mèches (le retest du niveau cassé) ; TP à RR 3 dans la zone visée.
-  Exemple V50 du 13/12 : niveau cassé 80,40 ; zone de mèches 79,19-79,29 ; entrée 78,97 (clôture 11h) ; stop 80,56 ; TP 74,20.
+- Cassure puis retest (règle d'Almou, 14/12) : un support cassé devient résistance (et l'inverse). Almou N'ENTRE PAS au retest de l'ancien niveau. Après le retest, il repère la petite zone de MÈCHES qui s'est formée juste sous le niveau cassé (au-dessus pour un achat). La "ligne" du plan = le bout de ces mèches. Entrée quand le prix casse ces mèches par le corps ; stop AU-DESSUS de toute la zone de mèches du retest (au-dessus du plus haut des mèches de cette zone, petite marge comprise ; en dessous pour un achat), pas seulement derrière le dernier petit pic ; TP à RR 3 dans la zone visée.
+  Exemple V50 du 13/12 : niveau cassé 80,40 ; zone de mèches 79,19-79,29 ; entrée 78,97 (clôture 11h) ; zone de mèches du retest 80,56-80,71 (12/12 22h - 13/12 08h) -> stop 80,80 ; TP RR 3 = 73,48 (dans la zone visée 73-75). Correction d'Almou du 14/12 : stop au-dessus de cette zone, pas à 80,56.
 - SMA 50 du bon côté (sous le prix pour un achat, au-dessus pour une vente).
 - Tracé d'une zone : ligne sur les clôtures (graphique en ligne), puis zone jusqu'au bout des mèches.
 
