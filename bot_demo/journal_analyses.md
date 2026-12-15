@@ -2,6 +2,20 @@
 
 Le plus récent en haut.
 
+## 15/12/2026 07:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 15/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 15/12).
+- Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté.
+- V10 (1HZ10V) : pas de plan. D1 haussier, le prix a touché la zone visée 9866-9907 (9887) et se replie (9820, au 0,618 de 9774-9887) ; un achat ne viserait que 9887 : RR 3 impossible.
+- V25 (R_25) : pas de plan. D1 en consolidation 3017-3158, prix (3030) sur le bas du range ; en H1 la SMA 50 (3071) est au-dessus du prix : case SMA non cochée pour un achat.
+- V50 (R_50) : pas de plan. Zone visée D1 73-75 atteinte ; le prix (78,30) rebondit en pleine impulsion haussière H1, sans nouvelle zone visée en dessous.
+- V75 (R_75) : pas de plan. D1 en range 39 600-44 800 ; fausse sortie à 45 170 puis retour au milieu du range (43 340) : pas de direction.
+- V100 (R_100) : pas de plan. D1 baissier mais H4 en range 467-524 ; le retracement H1 a touché le 0,5 (481,3) de 506,5-452,2, puis le prix oscille entre 465 et 481 avec des mèches dans les deux sens : pas de cassure nette par le corps, dans le doute pas de plan.
+- EURUSD : pas de plan. D1 baissier, prix sur ses plus bas (1,0730) en impulsion, pas de retracement.
+- GBPUSD : pas de plan. D1 baissier, prix sur ses plus bas (1,2837) en impulsion lente, pas de retracement.
+- AUDUSD : pas de plan. D1 baissier, prix sur ses plus bas (0,6450), pas de retracement exploitable.
+- USDJPY : pas de plan (toujours à surveiller). D1 haussier, retest de 161,70-161,74 tenu trois fois, zone de mèches 161,95-161,98 pas encore cassée par le corps. Doute : la zone de clôtures D1 de juillet 162,0-162,5 se trouve juste au-dessus, donc RR 3 (TP vers 162,95 avec un stop sous 161,67) dépasserait la première zone visée.
+- XAUUSD : pas de plan (à surveiller). D1 baissier ; le retracement H1 atteint le 0,5-0,618 (3700-3711) de 3748-3653, mais la SMA 50 (3693) est sous le prix et la zone visée 3630-3640 est trop proche pour un RR 3.
+
 ## 14/12/2026 20:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 14/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 14/12).
 - Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté.
