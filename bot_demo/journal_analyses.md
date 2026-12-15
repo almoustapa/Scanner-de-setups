@@ -2,6 +2,20 @@
 
 Le plus récent en haut.
 
+## 15/12/2026 20:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 15/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 15/12).
+- Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées sur chaque actif.
+- V10 (1HZ10V) : pas de plan. D1 haussier, prix (9807) entre le 0,618 et le 0,786 de 9774-9887, mais la SMA 50 H1 (9825) est au-dessus du prix et aucune cassure par le corps vers le haut.
+- V25 (R_25) : pas de plan. D1 en consolidation 3017-3158, prix (3031) sur le bas du range ; SMA 50 H1 (3057) et H4 (3073) au-dessus du prix : case SMA non cochée pour un achat.
+- V50 (R_50) : pas de plan. Zone visée D1 73-75 déjà atteinte ; le prix (78,65) reste au-dessus de la SMA 50 H1 (76,72) : pas de vente possible selon la méthode.
+- V75 (R_75) : pas de plan. D1 et H4 en range 39 600-45 170, prix (43 335) au milieu : pas de direction.
+- V100 (R_100) : pas de plan. D1 baissier, le prix est en pleine impulsion baissière (nouveau plus bas 439,5) : pas de retracement, on attend.
+- EURUSD : pas de plan. D1 baissier ; le petit retracement H1 (1,0722 -> 1,0778) a mis la SMA 50 H1 (1,0757) sous le prix : case SMA non cochée pour une vente.
+- GBPUSD : pas de plan. D1 baissier ; le retracement (1,2852) n'atteint pas encore le 0,5-0,618 (1,2868-1,2881) de 1,2923-1,2813.
+- AUDUSD : pas de plan. D1 baissier, prix sur ses plus bas (0,6443) en petit range, pas de retracement exploitable.
+- USDJPY : pas de plan, surveillance levée. Une clôture H1 au-dessus des mèches 161,96-162,01 (162,03 à 13h UTC) a été suivie d'un rejet à 162,14 puis d'une chute à 161,67, sous le creux du retest (161,74) : fausse cassure.
+- XAUUSD : pas de plan. D1 baissier ; le prix (3716) est remonté entre le 0,618 et le 0,786 (3727) de 3748-3653, au-dessus de la SMA 50 H1 (3696), sans cassure par le corps vers le bas ; un stop au-dessus de 3748 rend le RR 3 impossible sans dépasser la zone visée 3630-3655.
+
 ## 15/12/2026 12:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 15/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 15/12).
 - Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées sur chaque actif.
