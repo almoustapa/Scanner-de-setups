@@ -2,6 +2,20 @@
 
 Le plus récent en haut.
 
+## 15/12/2026 12:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 15/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 15/12).
+- Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées sur chaque actif.
+- V10 (1HZ10V) : pas de plan. D1 haussier mais le prix (9807) est passé sous le 0,618 (9817) de 9774-9887, avec la SMA 50 H1 (9821) au-dessus ; la zone visée 9887-9907 reste trop proche pour un RR 3.
+- V25 (R_25) : pas de plan. D1 en consolidation 3017-3158, prix (3042) sur le bas du range ; SMA 50 H1 (3067) et H4 (3078) au-dessus du prix : case SMA non cochée pour un achat.
+- V50 (R_50) : pas de plan. Zone visée D1 73-75 déjà atteinte ; le rebond vers 79,08 a mis la SMA 50 H1 (76,60) sous le prix : pas de vente possible selon la méthode.
+- V75 (R_75) : pas de plan. D1 et H4 en range 39 600-45 170 ; le prix (43 680) est revenu au milieu : pas de direction.
+- V100 (R_100) : pas de plan. D1 baissier, le prix (454) repart en impulsion baissière (plus bas 450,7) après un retracement à 481 : entrée trop tard, on attend un nouveau retracement.
+- EURUSD : pas de plan. D1 baissier, prix sur ses plus bas (1,0732) en lent glissement, pas de retracement exploitable.
+- GBPUSD : pas de plan. D1 baissier, nouveau plus bas (1,2816), pas de retracement.
+- AUDUSD : pas de plan. D1 baissier, prix sur ses plus bas (0,6442) en petit range M15, pas de retracement.
+- USDJPY : pas de plan (toujours à surveiller). D1 haussier, retest de 161,74 tenu ; la zone de mèches 161,96-162,01 n'est toujours pas cassée par le corps (meilleure clôture 161,943). Même doute qu'à 07:40 : la zone de clôtures D1 de juillet 162,0-162,5 limite le TP.
+- XAUUSD : pas de plan. D1 baissier ; le retracement H1 a touché le 0,618 (3711,5) de 3748-3653, mais la SMA 50 H1 (3698) colle au prix et un stop au-dessus de 3712 donne un TP RR 3 vers 3623, sous la zone visée 3630-3655 : RR 3 impossible sans dépasser la zone.
+
 ## 15/12/2026 07:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 15/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 15/12).
 - Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté.
