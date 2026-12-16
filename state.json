@@ -44,13 +44,20 @@
  "setups": {
   "AUD/USD": {
    "direction": "baissier",
-   "zone_top": 0.64625,
-   "zone_bot": 0.64329,
-   "break_time": "2026-12-15T23:00:00+00:00",
+   "zone_top": 0.64412,
+   "zone_bot": 0.64093,
+   "break_time": "2026-12-16T08:00:00+00:00",
    "retest": true
+  },
+  "NZD/USD": {
+   "direction": "baissier",
+   "zone_top": 0.53578,
+   "zone_bot": 0.53297,
+   "break_time": "2026-12-16T15:00:00+00:00",
+   "retest": false
   }
  },
- "h1_hour": "2026-12-16T05",
+ "h1_hour": "2026-12-16T16",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
@@ -329,7 +336,10 @@
   "cfg|USD/CHF|2026-12-14T15:00:00+00:00",
   "rt|USD/CHF|2026-12-14T15:00:00+00:00",
   "cfg|AUD/USD|2026-12-15T23:00:00+00:00",
-  "rt|AUD/USD|2026-12-15T23:00:00+00:00"
+  "rt|AUD/USD|2026-12-15T23:00:00+00:00",
+  "cfg|AUD/USD|2026-12-16T08:00:00+00:00",
+  "rt|AUD/USD|2026-12-16T08:00:00+00:00",
+  "cfg|NZD/USD|2026-12-16T15:00:00+00:00"
  ],
- "summary_date": "2026-12-15"
+ "summary_date": "2026-12-16"
 }
