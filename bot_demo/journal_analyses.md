@@ -2,6 +2,20 @@
 
 Le plus récent en haut.
 
+## 16/12/2026 07:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 16/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 16/12).
+- Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées sur chaque actif.
+- V10 (1HZ10V) : pas de plan. D1 haussier, mais le prix (9806) reste sous la SMA 50 H1 (9824) : case SMA non cochée pour un achat.
+- V25 (R_25) : pas de plan. Le prix (3029) a percé le bas du range D1 3017-3158 (plus bas 3009) sans clôture franche en dessous ; SMA 50 H1 (3043) au-dessus : ni achat (SMA) ni vente (direction D1 pas encore claire).
+- V50 (R_50) : pas de plan. D1 baissier mais le prix (75,20) est revenu au bord de la zone visée 73-75 : RR 3 impossible.
+- V75 (R_75) : pas de plan. D1 en range 39 600-45 170, prix (42 813) au milieu : pas de direction.
+- V100 (R_100) : pas de plan. D1 baissier, le prix (419) est en pleine impulsion baissière (nouveaux plus bas) : pas de retracement, on attend.
+- EURUSD : pas de plan. D1 baissier ; le retracement vers 1,0778 a été suivi d'une cassure par le corps vers le bas, mais le prix (1,0737) est déjà reparti vers ses plus bas : entrée trop tard, stop au-dessus de 1,0778 (environ 45 pips) et aucune zone D1 visée (2 réactions) sous le prix pour placer le TP.
+- GBPUSD : pas de plan. D1 baissier ; le retracement (1,2864) n'a pas atteint le 0,5-0,618 (1,2868-1,2881) de 1,2923-1,2813, et le prix (1,2814) refait ses plus bas en impulsion.
+- AUDUSD : pas de plan. D1 baissier, nouveau plus bas (0,6414) en impulsion, pas de retracement.
+- USDJPY : pas de plan (à surveiller). D1 haussier ; deux clôtures H1 au-dessus des mèches 161,94-162,01 (162,05), mais le prix est entré dans la zone de clôtures D1 de juillet 162,0-162,5 et le rejet de 162,14 est à 9 pips : même doute qu'hier (fausse cassure du 15/12), dans le doute pas de plan.
+- XAUUSD : pas de plan. D1 baissier ; le retracement est monté jusqu'au 0,786 (3726,6) de 3748-3653 puis le prix est repassé sous la SMA 50 H1 (3692), mais un stop au-dessus de 3727 (environ 46 $ de risque depuis 3681) donnerait un TP RR 3 vers 3540, bien au-delà de la zone visée 3630-3655.
+
 ## 15/12/2026 20:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 15/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 15/12).
 - Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées sur chaque actif.
