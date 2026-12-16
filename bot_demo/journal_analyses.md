@@ -2,6 +2,20 @@
 
 Le plus récent en haut.
 
+## 16/12/2026 12:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 16/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 16/12).
+- Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées sur chaque actif.
+- V10 (1HZ10V) : pas de plan. Le prix (9828) colle à la SMA 50 H1 (9828) après un passage à 9843 aussitôt rejeté ; en H4 -> M15, un stop sous 9782 donnerait un TP RR 3 vers 9966, bien au-delà de la zone visée 9887 : RR 3 impossible.
+- V25 (R_25) : pas de plan. Le prix (3006) clôture sous le bas du range D1 3017-3158 en pleine impulsion baissière (plus bas M15 2996) : pas de retracement, et la direction D1 vient seulement de basculer.
+- V50 (R_50) : pas de plan. D1 baissier, le prix (75,60) est retombé au bord de la zone visée 73-75 : RR 3 impossible.
+- V75 (R_75) : pas de plan. D1 en range 39 600-45 170, prix (42 938) au milieu : pas de direction.
+- V100 (R_100) : pas de plan. D1 baissier, nouveau plus bas (416,5) en pleine impulsion : pas de retracement, on attend.
+- EURUSD : pas de plan. D1 baissier, nouveau plus bas (1,0702) en impulsion après le petit retracement vers 1,0746 : entrée trop tard.
+- GBPUSD : pas de plan. D1 baissier, le prix (1,2764) casse ses plus bas en impulsion sans retracement exploitable.
+- AUDUSD : pas de plan. D1 baissier, nouveau plus bas (0,6400) en impulsion, pas de retracement.
+- USDJPY : pas de plan. D1 haussier ; la résistance 162,14 a été dépassée (plus haut 162,20), mais le prix (162,07) est désormais DANS la zone de clôtures D1 de juillet 162,0-162,5, c'est-à-dire dans la zone visée : pas de plan selon la méthode.
+- XAUUSD : pas de plan. D1 baissier ; le prix (3662) est redescendu dans la zone visée 3630-3655 (plus bas 3649) : RR 3 impossible.
+
 ## 16/12/2026 07:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 16/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 16/12).
 - Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées sur chaque actif.
