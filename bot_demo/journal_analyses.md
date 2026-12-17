@@ -2,6 +2,20 @@
 
 Le plus récent en haut.
 
+## 17/12/2026 07:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 17/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 17/12).
+- Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées sur chaque actif.
+- V10 (1HZ10V) : pas de plan. D1 haussier, mais le prix (9861) n'est qu'à 26 points de la zone visée 9887 : RR 3 impossible.
+- V25 (R_25) : pas de plan. Le prix (3029) est revenu au-dessus du bas du range D1 3017 : direction D1 de nouveau incertaine. En H1, retracement dans la zone 0,5-0,618 (3024-3031) de l'impulsion 3052 -> 2996, mais la SMA 50 H1 (3022) est sous le prix : case SMA non cochée pour une vente.
+- V50 (R_50) : pas de plan. D1 baissier, le prix (74,14) est dans la zone visée 73-75.
+- V75 (R_75) : pas de plan. D1 en range 39 600-45 170, prix (43 335) au milieu : pas de direction.
+- V100 (R_100) : pas de plan pour l'instant. D1 baissier, retracement H1 en cours depuis 410,5 (prix 431,3), encore loin de la zone 0,5-0,618 (446-454) de l'impulsion 481,3 -> 410,5 : on attend que le prix l'atteigne.
+- EURUSD : pas de plan. D1 baissier, petit rebond (1,0680) depuis 1,0663, loin de la zone 0,5-0,618 (1,0720-1,0734) : pas encore de retracement exploitable.
+- GBPUSD : pas de plan. D1 baissier, rebond à 1,2770, sous la zone 0,5-0,618 (1,2796-1,2812) de l'impulsion 1,2864 -> 1,2728 : on attend.
+- AUDUSD : pas de plan. D1 baissier, le prix (0,6408) touche juste le bas de la zone 0,5-0,618 (0,6411-0,6420) sans dépassement ni confirmation : trop tôt.
+- USDJPY : pas de plan. D1 haussier, mais le prix (162,09) reste dans la zone visée 162,0-162,5.
+- XAUUSD : pas de plan. D1 baissier, le prix (3683) remonte au 0,618 de l'impulsion H1 3727 -> 3614, mais il est au-dessus de la SMA 50 H1 (3679) et la zone visée 3630-3655 a déjà été atteinte : RR 3 non garanti.
+
 ## 16/12/2026 20:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 16/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 16/12).
 - Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées sur chaque actif.
