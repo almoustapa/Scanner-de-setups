@@ -2,6 +2,20 @@
 
 Le plus récent en haut.
 
+## 17/12/2026 20:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 17/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 17/12).
+- Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées sur chaque actif (en H4 -> M15, tous les retracements M15 se font du mauvais côté de la SMA 50 ou en pleine impulsion).
+- V10 (1HZ10V) : pas de plan. D1 haussier, le prix (9894) est arrivé dans la zone visée 9887 et pousse en impulsion (sommet M15 9909) : pas de retracement, pas de RR 3.
+- V25 (R_25) : pas de plan. D1 toujours au-dessus de la SMA 50 et sur le bas du range 3017, H1 baissier puis rebond jusqu'à 0,5 (3023) de l'impulsion 3052 -> 2994 avec le prix au-dessus de la SMA 50 H1 (3019) : directions contraires, dans le doute pas de plan.
+- V50 (R_50) : pas de plan. D1 baissier, le prix (73,67) est dans la zone visée 73-75.
+- V75 (R_75) : pas de plan. D1 en range 39 600-45 170, prix (43 365) au milieu : pas de direction.
+- V100 (R_100) : pas de plan. D1 baissier, retracement H1 à 428, toujours sous la zone 0,5-0,618 (446-454) de l'impulsion 481,3 -> 410,5 et collé à la SMA 50 H1 (427,7) : on attend.
+- EURUSD : pas de plan. D1 baissier, le prix (1,0723) entre dans la zone 0,5-0,618 (1,0720-1,0734) mais clôture au-dessus de la SMA 50 H1 (1,0709), en poussée haussière, sans confirmation baissière par le corps.
+- GBPUSD : pas de plan. D1 baissier, le prix (1,2790) reste juste sous la zone 0,5-0,618 (1,2796-1,2812) et au-dessus de la SMA 50 H1 (1,2782) : on attend.
+- AUDUSD : pas de plan. D1 baissier, mais le prix (0,6449) a dépassé le 0,786 (0,6444) de l'impulsion 0,6463 -> 0,6375, au-dessus de la SMA 50 H1 (0,6413) : pas de réintégration ni de confirmation baissière.
+- USDJPY : pas de plan. D1 haussier, mais le H1 est passé sous la SMA 50 (161,42 contre 161,93) et la zone visée 162,0-162,5 est trop proche pour un RR 3.
+- XAUUSD : pas de plan. D1 baissier, le prix (3713) a dépassé le 0,786 (3702) de l'impulsion 3726,6 -> 3613,7, au-dessus de la SMA 50 H1 (3676), en pleine poussée haussière : pas de confirmation baissière.
+
 ## 17/12/2026 12:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 17/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 17/12).
 - Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées sur chaque actif.
