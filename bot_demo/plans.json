@@ -55,7 +55,7 @@
       "cree_ts": 1797594204,
       "analyse": "D1 baissier (sommets descendants 636 -> 524, prix 420 sous la SMA 50 D1), zone visée 347-380 (creux du 30/11 et range de juin). Fibonacci H1 sur l'impulsion mère 439,57 -> 400,36 : zone 0,5-0,618 = 419,97-424,59, sur l'ancienne zone de réaction 416-421 (clôtures du 16/12 et creux du 17/12 à 420,85). Le retracement est monté jusqu'à 425,95, juste au-delà du 0,618, puis a réintégré la zone ; prix sous la SMA 50 H1 (422,6). Entrée si une bougie H1 clôture par le corps sous 419,97 avec confirmation (englobante, étoile du soir ou succession de 2-3 bougies) et sous la SMA 50. Stop au-dessus du sommet du retracement (425,95) avec marge : 427,0. TP à RR 3 : 398,88 (au-dessus de la zone D1 visée). BE : creux du retracement 410,13. Annulé si le prix remonte jusqu'à 427,0 avant l'entrée.",
       "notifie": true,
-      "derniere_bougie_vue": 1797613200
+      "derniere_bougie_vue": 1797616800
     }
   ]
 }
