@@ -2,6 +2,20 @@
 
 Le plus récent en haut.
 
+## 18/12/2026 12:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 18/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 18/12).
+- Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. **1 plan ajouté : vente V100 (R_100-2026-12-18).**
+- V10 (1HZ10V) : pas de plan. D1 haussier, mais la zone visée 9887 a déjà été atteinte (sommet 9909) ; le prix (9869) est collé à la SMA 50 H1, sans zone visée plus haut.
+- V25 (R_25) : pas de plan. D1 haussier, mais le H1 est en pleine impulsion haussière 2994 -> 3078, loin au-dessus de la SMA 50 H1 (3022) : on attend le retracement.
+- V50 (R_50) : pas de plan. D1 baissier, le prix (71,86) a déjà traversé la zone visée 73-75 ; pas de zone suivante avec 2 réactions plus bas.
+- V75 (R_75) : pas de plan. D1 en range 39 600-45 170, prix (40 795) proche du bas du range : pas de direction ; en H4 -> M15, chute en pleine impulsion.
+- V100 (R_100) : **plan de vente**. D1 baissier, retracement H1 dans la zone 0,5-0,618 (419,97-424,59) de l'impulsion 439,57 -> 400,36, sur l'ancienne zone de réaction 416-421, prix sous la SMA 50 H1 (422,6). Ligne 419,97, stop 427,0, TP 398,88 (RR 3), BE 410,13, annulation 427,0.
+- EURUSD : pas de plan. D1 baissier, le prix (1,0716) est retombé sous la zone 0,5-0,618 (1,0720-1,0734) mais reste au-dessus de la SMA 50 H1 (1,0702) ; une entrée sous la SMA donnerait un stop trop large pour un RR 3 vers une zone visée peu claire.
+- GBPUSD : pas de plan. D1 baissier, le prix (1,2794) est dans la zone 0,5-0,618 (1,2790-1,2807) de l'impulsion 1,2864 -> 1,2715, mais au-dessus de la SMA 50 H1 (1,2773).
+- AUDUSD : pas de plan. D1 baissier, mais le H1 a dépassé le départ de l'impulsion (sommet 0,6479) et le prix (0,6467) est au-dessus de la SMA 50 H1 : structure H1 haussière.
+- USDJPY : pas de plan. D1 haussier, mais le prix (161,40) est sous la SMA 50 H1 (161,75) et collé à la SMA 50 H4.
+- XAUUSD : pas de plan. D1 baissier, le prix (3650) sort d'une impulsion baissière 3719 -> 3644 (H1 et M15) sans retracement, et il est dans la zone visée 3630-3655.
+
 ## 18/12/2026 07:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 18/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 18/12).
 - Aucun plan en attente ou ouvert : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées sur chaque actif.
