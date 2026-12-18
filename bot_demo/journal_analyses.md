@@ -2,6 +2,21 @@
 
 Le plus récent en haut.
 
+## 18/12/2026 20:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 18/12 à 20:42). Journée non bloquée (`etat_bot.json` sans entrée pour le 18/12).
+- **Plan V100 (R_100-2026-12-18) annulé** : jamais déclenché, le prix est remonté jusqu'à 429,30, au-delà du niveau d'annulation 427,0. Aucun plan à expirer. Aucun plan ajouté.
+- Forex et or : fermeture du week-end dans environ 1 h (vendredi 22 h UTC) : pas de nouveau plan qui resterait en attente pendant la fermeture.
+- V10 (1HZ10V) : pas de plan. D1 haussier, mais la zone visée 9887 a déjà été atteinte (sommet 9909) ; le prix (9869) est collé à la SMA 50 H1 (9868), sans zone visée plus haut.
+- V25 (R_25) : pas de plan. D1 haussier ; le H1 sort d'une impulsion 2994 -> 3094 et le prix (3077) n'est pas encore revenu dans la zone 0,5-0,618 (3032-3044) : on attend le retracement.
+- V50 (R_50) : pas de plan. D1 baissier, le prix (71,27) est sous la zone visée 73-75 ; pas de zone suivante avec 2 réactions plus bas.
+- V75 (R_75) : pas de plan. D1 en range 39 600-45 170, le prix (39 685) est sur le bas du range : pas de direction tant qu'il n'y a pas de clôture D1 franche sous 39 600.
+- V100 (R_100) : pas de nouveau plan. Le prix (428,8) a dépassé le sommet du retracement (425,95) et repasse au-dessus de la SMA 50 H1 (422,0) : retracement trop profond, on attend une nouvelle structure.
+- EURUSD : pas de plan. D1 baissier, le prix (1,0685) est déjà retombé sous la zone 0,5-0,618 ; le stop au-dessus du sommet 1,0746 ferait plus de 60 pips, et fermeture imminente.
+- GBPUSD : pas de plan. D1 baissier, mais le prix (1,2786) est au-dessus de la SMA 50 H1 (1,2778), sans confirmation baissière.
+- AUDUSD : pas de plan. D1 baissier, mais structure H1 haussière (prix 0,6471 au-dessus de la SMA 50 H1 0,6436).
+- USDJPY : pas de plan. D1 haussier, mais le prix (161,65) est collé à la SMA 50 H1 (161,68) : pas de direction H1.
+- XAUUSD : pas de plan. D1 baissier, mais le prix (3653) est dans la zone visée 3630-3655 (creux du jour 3628).
+
 ## 18/12/2026 12:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 18/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 18/12).
 - Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. **1 plan ajouté : vente V100 (R_100-2026-12-18).**
