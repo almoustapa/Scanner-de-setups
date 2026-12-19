@@ -2,6 +2,16 @@
 
 Le plus récent en haut.
 
+## 19/12/2026 20:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 19/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 19/12).
+- Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées sur chaque indice.
+- Forex et or : marché fermé (samedi) : pas de nouveau plan EURUSD, GBPUSD, AUDUSD, USDJPY ni XAUUSD.
+- V10 (1HZ10V) : pas de plan. D1 haussier, mais le prix (9913) est sur la zone des sommets 9887-9930 (nouveau plus haut H1 9929,98 à 14h) : déjà dans la zone visée, aucune zone plus haute avec 2 réactions.
+- V25 (R_25) : pas de plan. D1 haussier, mais le H1 est en pleine impulsion (nouveau sommet 3122,8, prix 3121,6 loin au-dessus de la SMA 50 H1 3067,8) et entre dans la zone des sommets D1 3118-3158 : pas de retracement, pas de place pour un RR 3.
+- V50 (R_50) : pas de plan. D1, H4 et H1 baissiers en pleine impulsion (nouveau plus bas 68,28 en M15) : pas de retracement et pas de zone visée avec 2 réactions plus bas.
+- V75 (R_75) : pas de plan. Le prix (41 141) est revenu dans le range D1 39 600-45 170 : pas de direction D1. En H4 -> M15, le rebond depuis 38 227 est une impulsion haussière (prix au-dessus de la SMA 50 M15 39 575) qui approche la zone 0,5-0,618 (41 410-42 160) sans confirmation baissière ; et un stop au-dessus de 42 160 ne laisse pas de RR 3 vers 39 600.
+- V100 (R_100) : pas de plan. D1 baissier, mais en H1 le prix (427) oscille autour de la SMA 50 (422,7) dans le range 400-440 depuis trois jours (sommets 438,57 et 439,9 aujourd'hui) : pas d'impulsion mère nette, en H1 comme en M15. Dans le doute, pas de plan.
+
 ## 19/12/2026 12:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 19/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 19/12).
 - Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté.
