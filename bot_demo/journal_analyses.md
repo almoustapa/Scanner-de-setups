@@ -2,6 +2,16 @@
 
 Le plus récent en haut.
 
+## 19/12/2026 12:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 19/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 19/12).
+- Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté.
+- Forex et or : marché fermé (samedi) : pas de nouveau plan EURUSD, GBPUSD, AUDUSD, USDJPY ni XAUUSD.
+- V10 (1HZ10V) : pas de plan. D1 haussier, mais le prix (9893) reste dans la zone de résistance 9866-9911 (nouveau sommet H1 9910,8 cette nuit) : déjà dans la zone visée, rien de plus haut à viser.
+- V25 (R_25) : pas de plan. D1 haussier, mais le H1 est encore en impulsion (nouveau sommet 3111 à 06h, prix 3106 loin au-dessus de la SMA 50 H1 3053) et touche la zone des sommets 3104-3124 (H4) / 3118-3158 (D1) : pas de retracement, pas de place pour un RR 3.
+- V50 (R_50) : pas de plan. D1 et H1 baissiers en pleine impulsion (nouveau plus bas 68,9, sous la SMA 50 H1 71,9) : pas de retracement et pas de zone visée avec 2 réactions plus bas.
+- V75 (R_75) : pas de plan. Le prix (38 700) est sorti par le bas du range D1 39 600-45 170, en pleine impulsion 44 593 -> 38 227 ; le rebond n'est monté qu'à 39 774 (environ 25 %), loin de la zone 0,5-0,618 (41 410-42 160). On attend un vrai retracement.
+- V100 (R_100) : pas de plan. D1 baissier, mais en H1 le prix (420,5) oscille autour de la SMA 50 (423,1) dans un range 400-440 depuis deux jours ; le retracement de 439,57 -> 400,36 est remonté presque à 100 % (438,57) puis repart à la baisse : pas d'impulsion mère nette ni de zone 0,5-0,618 exploitable, en H1 comme en H4 -> M15. Dans le doute, pas de plan.
+
 ## 19/12/2026 07:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 19/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 19/12).
 - Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté.
