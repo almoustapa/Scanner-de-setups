@@ -2,6 +2,16 @@
 
 Le plus récent en haut.
 
+## 20/12/2026 20:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 20/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 20/12).
+- Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- Forex et or : marché encore fermé (dimanche, réouverture vers 22 h UTC) : pas de nouveau plan EURUSD, GBPUSD, AUDUSD, USDJPY ni XAUUSD.
+- V10 (1HZ10V) : pas de plan. D1 haussier, nouveau plus haut 10 006 ; le prix (9962) commence à retracer l'impulsion 9905 -> 10 006, mais aucune zone plus haute avec 2 réactions à viser, et en M15 le prix est sous la SMA 50.
+- V25 (R_25) : pas de plan. Le retracement de l'impulsion 2993,74 -> 3130,67 a dépassé le 0,786 (creux 3024,93), le rebond a échoué à 3078 et le prix (3045) reste sous la SMA 50 H1 (3082) et M15 : structure haussière abîmée, pas d'achat.
+- V50 (R_50) : pas de plan. D1 et H1 baissiers, prix (69,12) près des plus bas de l'année : aucune zone visée avec 2 réactions plus bas ; en M15 le prix est au-dessus de la SMA 50.
+- V75 (R_75) : pas de plan. Le prix (43 574) est remonté dans le haut du range D1 39 600-45 170, en pleine impulsion haussière H1 (au-dessus de la SMA 50 H1) : pas de direction D1 et pas de retracement.
+- V100 (R_100) : pas de plan. D1 baissier ; en H1 le prix est en pleine impulsion baissière (447,35 -> 392,68, sous l'ancien creux 400,36) : on attend un retracement vers la zone 0,5-0,618 avant de proposer une vente (zone D1 visée 347-380).
+
 ## 20/12/2026 12:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 20/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 20/12).
 - Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
