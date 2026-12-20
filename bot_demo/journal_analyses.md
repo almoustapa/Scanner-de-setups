@@ -2,6 +2,16 @@
 
 Le plus récent en haut.
 
+## 20/12/2026 07:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 20/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 20/12).
+- Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- Forex et or : marché fermé (dimanche, réouverture vers 22 h UTC) : pas de nouveau plan EURUSD, GBPUSD, AUDUSD, USDJPY ni XAUUSD.
+- V10 (1HZ10V) : pas de plan. D1 haussier, mais le prix (9955) vient de sortir par le haut de la zone des sommets 9887-9930, en pleine impulsion H1 : pas de retracement et aucune zone plus haute avec 2 réactions à viser.
+- V25 (R_25) : pas de plan pour l'instant. D1 haussier ; le H1 retrace l'impulsion 2993,74 -> 3130,67 et entre dans la zone 0,5-0,618 (3046-3062, ancienne zone de réaction 3052-3061), mais le prix (3060) est passé sous la SMA 50 H1 (3086), le retracement est encore en cours (grosses bougies baissières, pas de creux formé) et aucune confirmation haussière. À surveiller.
+- V50 (R_50) : pas de plan. D1 et H1 baissiers, prix (69,47) proche du 0,5 de l'impulsion 71,94 -> 67,40, mais il est au plus bas des 300 derniers jours : aucune zone visée avec 2 réactions plus bas.
+- V75 (R_75) : pas de plan. Le prix (40 914) est au milieu du range D1 39 600-45 170, collé à la SMA 50 D1 : pas de direction. En H4 -> M15, le rebond a touché la zone 0,5-0,618 (41 410-42 160, sommet 41 807) mais le M15 oscille autour de sa SMA 50 ; un stop au-dessus de 41 807 ne laisse pas de RR 3 vers la zone 38 230-38 450.
+- V100 (R_100) : pas de plan. D1 baissier, mais en H1 le prix (436) est au-dessus de la SMA 50 (425,6) en haut du range 400-440 : le retracement de 439,57 -> 400,36 dépasse le 0,786, pas d'impulsion mère exploitable.
+
 ## 19/12/2026 20:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 19/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 19/12).
 - Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées sur chaque indice.
