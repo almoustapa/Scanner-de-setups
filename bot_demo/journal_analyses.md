@@ -2,6 +2,19 @@
 
 Le plus récent en haut.
 
+## 21/12/2026 07:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 21/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 21/12).
+- Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. D1 haussier, le prix (9903) retrace l'impulsion vers 10 006 et reste sous la SMA 50 H1 (9931) et M15 ; aucune zone plus haute avec 2 réactions à viser.
+- V25 (R_25) : pas de plan. Nouveau creux H1 à 2989, sous l'ancien creux 2993,74 : l'impulsion 2993,74 -> 3130,67 est entièrement effacée, prix (3003) sous la SMA 50 H1 (3067). Structure haussière cassée, pas d'achat.
+- V50 (R_50) : pas de plan. D1 baissier, mais le prix (70,26) remonte au-dessus de la SMA 50 H1 (68,97) et M15, et il est près des plus bas de l'année : aucune zone visée avec 2 réactions plus bas.
+- V75 (R_75) : pas de plan. Le prix (43 667, sommet 44 611 cette nuit) est dans le haut du range D1 39 600-45 170 : pas de direction D1, et le H1 est en impulsion haussière.
+- V100 (R_100) : pas de plan pour l'instant. D1 baissier (zone visée 347-380). Le prix retrace l'impulsion H1 447,35 -> 387,03 et touche le 0,5 (417,19 ; 0,618 = 424,31), sous la SMA 50 H1 (419,5) mais au-dessus de la SMA 50 M15 ; le retracement est encore en cours (bougies haussières franches), aucun sommet formé pour placer le stop et aucune confirmation baissière. À surveiller.
+- EURUSD et GBPUSD : pas de plan. D1 baissiers, mais prix collés aux plus bas récents (1,0663 / 1,2715) en range H1 autour de la SMA 50 : pas de zone visée plus bas avec 2 réactions, pas d'impulsion mère.
+- AUDUSD : pas de plan. D1 baissier, mais le H1 rebondit depuis 0,6375 au-dessus de la SMA 50 H1 : mauvais côté pour une vente.
+- USDJPY : pas de plan. D1 haussier, mais le prix (161,92) est déjà dans la zone des sommets 161,48-162,27.
+- XAUUSD : pas de plan. D1 baissier, mais le H1 est en range 3613-3748 autour de la SMA 50 depuis le 11/12 : pas d'impulsion mère nette.
+
 ## 20/12/2026 20:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 20/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 20/12).
 - Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
