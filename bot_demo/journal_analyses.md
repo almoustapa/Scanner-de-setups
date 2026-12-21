@@ -2,6 +2,19 @@
 
 Le plus récent en haut.
 
+## 21/12/2026 20:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 21/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 21/12).
+- Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. D1 haussier, mais le prix (9890) reste sous la SMA 50 H1 (9933) et M15 après le sommet 10 006 ; aucune zone plus haute avec 2 réactions à viser.
+- V25 (R_25) : pas de plan. Nouveau creux H1 à 2966 ; prix (2982) collé à la SMA 50 D1 (2980) après la cassure du creux D1 3016,6 : D1 sans direction claire, H1 en impulsion baissière.
+- V50 (R_50) : pas de plan. D1 baissier, mais le prix (70,43) est au-dessus de la SMA 50 H1 (69,10) et M15, près des plus bas de l'année : aucune zone visée avec 2 réactions plus bas.
+- V75 (R_75) : pas de plan. Le prix (43 013) est dans le haut du range D1 39 600-45 170 : pas de direction D1.
+- V100 (R_100) : pas de plan. Pas de retest de 409 : le prix a repris sa baisse jusqu'à 389,78 (clôture 390,10), de nouveau en impulsion baissière près du creux 387,03. Pas de retracement exploitable.
+- EURUSD et GBPUSD : pas de plan. D1 baissiers, mais prix en range H1 collé à la SMA 50 près des plus bas récents (1,0663 / 1,2715) : pas d'impulsion mère ni de zone visée plus bas avec 2 réactions.
+- AUDUSD : pas de plan. D1 baissier, mais le H1 (0,6488) reste au-dessus de la SMA 50 H1 (0,6468) : mauvais côté pour une vente.
+- USDJPY : pas de plan. D1 haussier, mais le prix (161,67) est déjà dans la zone des sommets 161,48-162,27.
+- XAUUSD : pas de plan. D1 baissier, mais le prix (3619) est au bas du range H1 3613-3748, sans impulsion mère nette ni retracement.
+
 ## 21/12/2026 12:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 21/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 21/12).
 - Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
