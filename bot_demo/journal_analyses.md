@@ -2,6 +2,19 @@
 
 Le plus récent en haut.
 
+## 22/12/2026 20:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 22/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 22/12).
+- Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. D1 haussier ; nouvelle impulsion H1 9857,7 -> 9968,5, le retracement n'a atteint que 9931,8 (zone 0,5-0,618 = 9900-9913 non touchée) et le prix (9959) est revenu près du sommet ; aucune zone plus haute avec 2 réactions à viser.
+- V25 (R_25) : pas de plan. Prix (3018) collé à la SMA 50 D1 (2982) et H1 (3005), sous la SMA 50 H4 (3037), au bas du range D1 3016-3158 : pas de direction claire.
+- V50 (R_50) : pas de plan. D1 baissier, mais le prix (70,39) reste au-dessus de la SMA 50 H1 (70,19) après le rebond jusqu'à 71,97, près des plus bas de l'année : aucune zone visée avec 2 réactions plus bas.
+- V75 (R_75) : pas de plan. Prix (43 505) au milieu du range D1 38 200-47 500 ; en H4 aussi, range 38 200-44 600 autour de la SMA 50 : pas de direction.
+- V100 (R_100) : pas de plan. D1 baissier, prix (365,08) déjà dans la zone D1 visée 347-380 : rien à vendre ici.
+- EURUSD et GBPUSD : pas de plan. D1 baissiers, mais prix en range H1/H4 collé à la SMA 50, près des plus bas récents (1,0663 / 1,2715) : pas d'impulsion mère ni de zone visée plus bas avec 2 réactions.
+- AUDUSD : pas de plan. D1 baissier, mais le prix (0,6503) reste au-dessus de la SMA 50 H4 (0,6466) et H1 (0,6487) : mauvais côté pour une vente.
+- USDJPY : pas de plan. D1 haussier, mais prix (161,69) collé à la SMA 50 H1/H4, juste sous la zone des sommets 162,1-162,3 : place insuffisante pour un RR 3.
+- XAUUSD : pas de plan. D1 baissier ; le retracement de l'impulsion 3630 -> 3568 est monté en mèche jusqu'à 3621 puis le prix est redescendu sous la zone 0,5-0,618 (3599-3606) : la cassure a déjà eu lieu et le prix (3595) se trouve au-dessus de la zone H4 visée 3505-3575, déjà touchée à 3568. Stop au-dessus de 3621 -> TP RR 3 dans ou sous la zone visée : dans le doute, pas de plan.
+
 ## 22/12/2026 12:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 22/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 22/12).
 - Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
