@@ -48,16 +48,9 @@
    "zone_bot": 0.83527,
    "break_time": "2026-12-21T15:00:00+00:00",
    "retest": true
-  },
-  "USD/JPY": {
-   "direction": "haussier",
-   "zone_top": 161.77135,
-   "zone_bot": 161.43509,
-   "break_time": "2026-12-21T22:00:00+00:00",
-   "retest": true
   }
  },
- "h1_hour": "2026-12-22T02",
+ "h1_hour": "2026-12-22T10",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
@@ -358,5 +351,5 @@
   "cfg|USD/JPY|2026-12-21T22:00:00+00:00",
   "rt|USD/JPY|2026-12-21T22:00:00+00:00"
  ],
- "summary_date": "2026-12-21"
+ "summary_date": "2026-12-22"
 }
