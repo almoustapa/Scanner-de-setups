@@ -2,6 +2,19 @@
 
 Le plus récent en haut.
 
+## 22/12/2026 07:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 22/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 22/12).
+- Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. D1 haussier, mais le prix (9908) reste sous la SMA 50 H1 (9923) après le sommet 10 006 ; aucune zone plus haute avec 2 réactions à viser.
+- V25 (R_25) : pas de plan. Le prix (3003) est sous la SMA 50 H1 (3015) et H4 (3040) mais au-dessus de la SMA 50 D1 (2982), après la cassure du creux D1 3016,6 : D1 sans direction claire.
+- V50 (R_50) : pas de plan. D1 baissier, mais le prix (70,86) est au-dessus de la SMA 50 H1 (69,67) et M15, près des plus bas de l'année : aucune zone visée avec 2 réactions plus bas.
+- V75 (R_75) : pas de plan. Le prix (43 314) est dans le haut du range D1 39 600-45 170 : pas de direction D1.
+- V100 (R_100) : pas de plan. D1 baissier, mais le prix (380,07) est arrivé dans la zone D1 visée 347-380 : rien à vendre ici.
+- EURUSD et GBPUSD : pas de plan. D1 baissiers, mais prix en range H1 collé à la SMA 50 près des plus bas récents (1,0663 / 1,2715) : pas d'impulsion mère ni de zone visée plus bas avec 2 réactions.
+- AUDUSD : pas de plan. D1 baissier, mais le H1 (0,6485) reste au-dessus de la SMA 50 H1 (0,6478) : mauvais côté pour une vente.
+- USDJPY : pas de plan. D1 haussier, mais le prix (161,60) est déjà dans la zone des sommets 161,48-162,27.
+- XAUUSD : pas de plan pour l'instant. D1 baissier ; le prix (3596) vient de casser par le corps le bas du range H1 3612-3613, mais il est en pleine impulsion baissière, sans retest ni zone de mèches formée, et la zone visée plus bas (creux 3427 du 25/11) n'a qu'une réaction. À surveiller : retest de 3612 puis cassure de la zone de mèches.
+
 ## 21/12/2026 20:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 21/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 21/12).
 - Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
