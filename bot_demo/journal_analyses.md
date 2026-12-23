@@ -2,6 +2,19 @@
 
 Le plus récent en haut.
 
+## 23/12/2026 20:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 23/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 23/12).
+- Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. D1 haussier ; nouvelle impulsion H1 9949,25 -> 10 029,81 et le prix (9985,6) revient dans la zone 0,5-0,618 (9980-9990), SMA 50 H1 (9944,8) sous le prix. Mais aucune confirmation par le corps, l'ancienne zone de réaction (9950-9975) est plus bas (0,786), et le prix est au plus haut de l'historique : aucune zone visée avec 2 réactions pour placer le TP.
+- V25 (R_25) : pas de plan. Prix (2993) collé à la SMA 50 D1 (2984), sous la SMA 50 H1 (3004) et H4 (3031), sous le bas du range D1 3016-3158 : pas de direction claire.
+- V50 (R_50) : pas de plan. D1 baissier, prix (69,90) sous la SMA 50 H1 (70,42), nouveau creux H1 à 68,92 ; mais près du plus bas de l'année (67,40, une seule réaction) : aucune zone visée avec 2 réactions plus bas.
+- V75 (R_75) : pas de plan. Prix (42 844) au milieu du range D1 38 200-47 500, collé à la SMA 50 H1/H4 : pas de direction.
+- V100 (R_100) : pas de plan. D1 baissier ; le prix (340,93) a traversé la zone D1 visée 347-380 et reste en pleine impulsion baissière en H1 (aucun retracement), loin de la SMA 50 H1 (364) : pas d'entrée possible.
+- EURUSD et GBPUSD : pas de plan. D1 baissiers, mais prix en range H1/H4 collé à la SMA 50, près des plus bas récents (1,0663 / 1,2715) : pas d'impulsion mère ni de zone visée plus bas avec 2 réactions.
+- AUDUSD : pas de plan. D1 baissier, mais le prix (0,6501) reste au-dessus de la SMA 50 H4 (0,6464) et H1 (0,6495) : mauvais côté pour une vente.
+- USDJPY : pas de plan. D1 haussier, mais prix (161,85) collé à la SMA 50 H1/H4, juste sous la zone des sommets 162,1-162,3 : place insuffisante pour un RR 3.
+- XAUUSD : pas de plan. D1 baissier, mais en H1 double creux 3568,1 / 3568,9 et range 3568-3613 ; le prix (3606,8) est repassé au-dessus de la SMA 50 H1 (3601,5) : pas de vente propre, et la zone H4 visée 3505-3575 a déjà été touchée.
+
 ## 23/12/2026 12:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 23/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 23/12).
 - Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
