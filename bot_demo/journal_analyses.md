@@ -2,6 +2,19 @@
 
 Le plus récent en haut.
 
+## 24/12/2026 12:55 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 24/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 24/12).
+- Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. **Un plan ajouté : achat V10 (1HZ10V-2026-12-24).** Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : **plan d'achat**. D1 haussier, zone visée 10 070-10 130 (nombreuses clôtures d'avril-mai, historique de 300 jours). Fibonacci H1 sur l'impulsion mère 9857,71 -> 10 029,81 : retracement jusqu'à 9929,52, dans la zone 0,5-0,618 (9943,8-9923,5) et sur l'ancienne zone de réaction 9931-9950. Ligne 9967,3, stop 9925,0, TP 10 094,2 (RR 3), BE 9982,6, annulation 9925,0. Le bot n'entre qu'après une clôture H1 par le corps au-dessus de la ligne et de la SMA 50 H1, avec confirmation.
+- V25 (R_25) : pas de plan. Prix (2984) collé à la SMA 50 D1 (2988), sous la SMA 50 H4 (3029), sous le bas du range D1 3016-3158 : pas de direction claire.
+- V50 (R_50) : pas de plan. D1 baissier, mais prix (68,61) au plus bas de l'historique disponible (67,40, une seule réaction) : aucune zone visée avec 2 réactions plus bas.
+- V75 (R_75) : pas de plan. Prix (43 358) dans le range D1 38 200-47 500, sous la SMA 50 M15 : pas de tendance de fond nette.
+- V100 (R_100) : pas de plan. D1 baissier, mais le prix (334,6) est déjà dans l'ancienne zone de juin 322-345 et sous la zone visée 347-380 : rien à viser plus bas avec 2 réactions.
+- EURUSD et GBPUSD : pas de plan. D1 baissiers, mais prix en range H4/M15 collé à la SMA 50, aux plus bas de l'historique (1,0663 / 1,2715) : pas de zone visée plus bas avec 2 réactions. Veille de Noël, marché peu liquide.
+- AUDUSD : pas de plan. D1 baissier, mais le prix (0,6517) est au-dessus de la SMA 50 H1 et H4 (0,6464) : mauvais côté pour une vente.
+- USDJPY : pas de plan. D1 haussier, mais prix (161,96) juste sous la zone des sommets 162,1-162,3 : place insuffisante pour un RR 3.
+- XAUUSD : pas de plan. D1 baissier, mais en H1 double creux 3568 puis impulsion haussière jusqu'à 3661, prix au-dessus de la SMA 50 H1 (3609) : pas de vente propre.
+
 ## 24/12/2026 07:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 24/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 24/12).
 - Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
