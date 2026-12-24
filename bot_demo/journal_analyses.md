@@ -2,7 +2,7 @@
 
 Le plus récent en haut.
 
-## 24/12/2026 12:55 (Niger) — analyse programmée
+## 24/12/2026 12:44 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 24/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 24/12).
 - Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. **Un plan ajouté : achat V10 (1HZ10V-2026-12-24).** Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
 - V10 (1HZ10V) : **plan d'achat**. D1 haussier, zone visée 10 070-10 130 (nombreuses clôtures d'avril-mai, historique de 300 jours). Fibonacci H1 sur l'impulsion mère 9857,71 -> 10 029,81 : retracement jusqu'à 9929,52, dans la zone 0,5-0,618 (9943,8-9923,5) et sur l'ancienne zone de réaction 9931-9950. Ligne 9967,3, stop 9925,0, TP 10 094,2 (RR 3), BE 9982,6, annulation 9925,0. Le bot n'entre qu'après une clôture H1 par le corps au-dessus de la ligne et de la SMA 50 H1, avec confirmation.
