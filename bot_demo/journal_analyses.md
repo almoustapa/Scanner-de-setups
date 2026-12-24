@@ -2,6 +2,18 @@
 
 Le plus récent en haut.
 
+## 24/12/2026 20:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 24/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 24/12).
+- Plan en attente : achat V10 (1HZ10V-2026-12-24), créé à 12:43, toujours valable (moins de 72 h, prix jamais redescendu à l'annulation 9925,0 : plus bas 9941,1). Laissé tel quel, suivi par le bot. Aucun plan expiré, annulé ni ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : plan d'achat déjà actif, pas de nouvelle analyse (un seul plan par indice).
+- V25 (R_25) : pas de plan. Le prix (2955) casse les creux H1 2967-2966 et passe sous la SMA 50 D1 (2987) : début possible de baisse, mais en pleine impulsion baissière, sans retracement ; on attend.
+- V50 (R_50) : pas de plan. D1 baissier, mais prix (70,19) près du plus bas de l'année (67,40, une seule réaction) et repassé au-dessus de la SMA 50 H1 : aucune zone visée avec 2 réactions plus bas.
+- V75 (R_75) : pas de plan. Prix (44 213) en haut du range D1 38 200-45 200, collé aux sommets 44 300-44 800 : pas de tendance de fond nette, acheter sous la résistance serait trop risqué.
+- V100 (R_100) : pas de plan. D1 baissier, mais le prix (339,1) est déjà sous la zone visée 347-380, dans l'ancienne zone de juin 322-345 : rien à viser plus bas avec 2 réactions.
+- EURUSD, GBPUSD et AUDUSD : pas de plan. D1 baissiers, mais prix repassés au-dessus de la SMA 50 H1 et H4 : mauvais côté pour une vente. Marché fermé pour Noël le 25/12.
+- USDJPY : pas de plan. D1 haussier, mais prix (161,94) juste sous la zone des sommets 162,1-162,3 : place insuffisante pour un RR 3. Marché fermé pour Noël.
+- XAUUSD : pas de plan. D1 baissier, mais structure H1 haussière (double creux 3568 puis impulsion jusqu'à 3662), prix au-dessus de la SMA 50 H1 (3615) : pas de vente propre. Marché fermé pour Noël.
+
 ## 24/12/2026 12:44 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 24/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 24/12).
 - Aucun plan en attente ou ouvert avant l'analyse : rien à expirer ni à annuler. **Un plan ajouté : achat V10 (1HZ10V-2026-12-24).** Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
