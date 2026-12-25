@@ -2,6 +2,16 @@
 
 Le plus récent en haut.
 
+## 25/12/2026 20:40 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 25/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 25/12).
+- Plans : l'achat V10 (1HZ10V-2026-12-24) a été annulé par le bot à 18:00 (Niger), sans entrée : le prix est redescendu sous le niveau d'annulation 9925,0. Aucun plan en attente ni ouvert, rien à expirer. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. D1 encore haussier (au-dessus de la SMA 50 D1 9721), mais le creux H1 9929,5 est cassé et le prix (9916) est en pleine impulsion baissière sous les SMA 50 H1 (9958) et H4 (9930) : pas de retracement à jouer.
+- V25 (R_25) : pas de plan. Prix (2990) collé à la SMA 50 D1 (2989) et dans l'ancienne zone 2900-2980 : direction D1 pas nette ; en H4 baissier mais remontée en cours au-dessus des SMA 50 H1 et M15 (mauvais côté pour une vente).
+- V50 (R_50) : pas de plan. D1 baissier, mais le prix (71,72) est au-dessus des SMA 50 H1 (70,28) et H4 (70,37) après le creux 67,40 : retracement D1 en cours, mauvais côté pour une vente.
+- V75 (R_75) : pas de plan. Prix (42 339) dans le range D1 38 200-45 200 : pas de tendance de fond nette.
+- V100 (R_100) : pas de plan. D1 baissier, mais triple creux 330-332 en H1 et prix (349,4) repassé au-dessus des SMA 50 H1 et M15 ; aucune zone plus basse avec 2 réactions pour le TP.
+- EURUSD, GBPUSD, AUDUSD, USDJPY et XAUUSD : pas de plan. Marché fermé pour Noël (25/12), puis fermeture du week-end.
+
 ## 25/12/2026 12:45 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 25/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 25/12).
 - Plan en attente : achat V10 (1HZ10V-2026-12-24), créé il y a 25 h, toujours valable (prix jamais redescendu à l'annulation 9925,0 : plus bas 9932,8). La bougie H1 de 11h a clôturé à 9979,1, au-dessus de la ligne 9967,3 et de la SMA 50 H1 (9968) : le déclenchement est laissé au bot. Plan laissé tel quel. Aucun plan expiré, annulé ni ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
