@@ -2,6 +2,16 @@
 
 Le plus récent en haut.
 
+## 25/12/2026 12:45 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 25/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 25/12).
+- Plan en attente : achat V10 (1HZ10V-2026-12-24), créé il y a 25 h, toujours valable (prix jamais redescendu à l'annulation 9925,0 : plus bas 9932,8). La bougie H1 de 11h a clôturé à 9979,1, au-dessus de la ligne 9967,3 et de la SMA 50 H1 (9968) : le déclenchement est laissé au bot. Plan laissé tel quel. Aucun plan expiré, annulé ni ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : plan d'achat déjà actif, pas de nouvelle analyse (un seul plan par indice).
+- V25 (R_25) : pas de plan. H1 baissier (Fibonacci 3000,4 -> 2939,8, retracement jusqu'à 2978,9 au-delà du 0,618 puis retour sous la zone, prix sous la SMA 50 H1), mais en D1 le prix (2965) est posé sur l'ancienne résistance 2900-2980 devenue support possible : direction D1 pas nette, et aucune confirmation par le corps (petites bougies d'hésitation). Dans le doute, pas de plan ; à surveiller.
+- V50 (R_50) : pas de plan. D1 baissier, mais le prix (71,94) rebondit depuis 67,40, au-dessus des SMA 50 H1 (69,95) et H4 (70,48) : mauvais côté pour une vente, retracement D1 encore en cours.
+- V75 (R_75) : pas de plan. Prix (43 573) dans le range D1 38 200-45 200, sous les sommets 44 300-45 200 : pas de tendance de fond nette.
+- V100 (R_100) : pas de plan. D1 baissier, mais le prix (338,1) est déjà sous la zone visée 347-380, dans l'ancienne zone de juin 322-345 : aucune zone plus basse avec 2 réactions pour le TP.
+- EURUSD, GBPUSD, AUDUSD, USDJPY et XAUUSD : pas de plan. Marché fermé pour Noël (25/12), puis fermeture du week-end.
+
 ## 25/12/2026 07:42 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 25/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 25/12).
 - Plan en attente : achat V10 (1HZ10V-2026-12-24), créé il y a 19 h, toujours valable (prix jamais redescendu à l'annulation 9925,0 : plus bas 9932,8 ; ligne 9967,3 pas encore cassée par le corps, prix 9949 sous la SMA 50 H1 9968). Laissé tel quel, suivi par le bot. Aucun plan expiré, annulé ni ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
