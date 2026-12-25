@@ -2,6 +2,16 @@
 
 Le plus récent en haut.
 
+## 25/12/2026 07:42 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 25/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 25/12).
+- Plan en attente : achat V10 (1HZ10V-2026-12-24), créé il y a 19 h, toujours valable (prix jamais redescendu à l'annulation 9925,0 : plus bas 9932,8 ; ligne 9967,3 pas encore cassée par le corps, prix 9949 sous la SMA 50 H1 9968). Laissé tel quel, suivi par le bot. Aucun plan expiré, annulé ni ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : plan d'achat déjà actif, pas de nouvelle analyse (un seul plan par indice).
+- V25 (R_25) : pas de plan. Sommet D1 plus bas (3131 < 3158) et creux 3016 cassé (2939,8), mais le prix (2970) est dans l'ancienne zone de résistance D1 2900-2980 (sommets d'octobre-novembre) qui peut servir de support : direction D1 pas encore nette. En H4 -> M15, le retracement touche le 0,5 (2970-2977) mais le prix est au-dessus de la SMA 50 M15 (2958) : mauvais côté pour une vente.
+- V50 (R_50) : pas de plan. D1 baissier, mais creux plus haut en H4 (68,24 > 67,40), prix (71,65) au-dessus des SMA 50 H1 et H4 : mauvais côté pour une vente, et aucune zone visée avec 2 réactions plus bas.
+- V75 (R_75) : pas de plan. Prix (43 658) dans le range D1 38 200-45 200, sous les sommets 44 300-44 800 : pas de tendance de fond nette.
+- V100 (R_100) : pas de plan. D1 baissier, mais le prix (337,4) est déjà sous la zone visée 347-380, au-dessus du double creux 330-331 : aucune zone plus basse avec 2 réactions pour le TP.
+- EURUSD, GBPUSD, AUDUSD, USDJPY et XAUUSD : pas de plan. Marché fermé pour Noël (25/12).
+
 ## 24/12/2026 20:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 24/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 24/12).
 - Plan en attente : achat V10 (1HZ10V-2026-12-24), créé à 12:43, toujours valable (moins de 72 h, prix jamais redescendu à l'annulation 9925,0 : plus bas 9941,1). Laissé tel quel, suivi par le bot. Aucun plan expiré, annulé ni ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
