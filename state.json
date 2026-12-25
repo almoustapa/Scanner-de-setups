@@ -41,16 +41,8 @@
    "direction": "neutre"
   }
  },
- "setups": {
-  "EUR/GBP": {
-   "direction": "haussier",
-   "zone_top": 0.83754,
-   "zone_bot": 0.8356,
-   "break_time": "2026-12-25T00:00:00+00:00",
-   "retest": false
-  }
- },
- "h1_hour": "2026-12-25T01",
+ "setups": {},
+ "h1_hour": "2026-12-25T08",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
@@ -368,5 +360,5 @@
   "rt|EUR/GBP|2026-12-23T15:00:00+00:00",
   "cfg|EUR/GBP|2026-12-25T00:00:00+00:00"
  ],
- "summary_date": "2026-12-24"
+ "summary_date": "2026-12-25"
 }
