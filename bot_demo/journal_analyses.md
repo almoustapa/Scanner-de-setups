@@ -2,6 +2,16 @@
 
 Le plus récent en haut.
 
+## 26/12/2026 07:42 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 26/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 26/12).
+- Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. D1 encore haussier (au-dessus de la SMA 50 D1 9728), mais en H1 sommets descendants (10 029 -> 9983 -> 9981 -> 9952) et creux 9912 cassé, prix (9907) sous les SMA 50 H1 (9949) et H4 (9933) : baisse en cours, pas encore de retracement dans la zone 0,5-0,618 de l'impulsion D1 (9885-9851) ni de confirmation.
+- V25 (R_25) : pas de plan. Prix (3000) collé à la SMA 50 D1 (2992), sommet D1 plus bas (3131 < 3158) mais creux 2940 au-dessus de l'ancienne zone 2900-2980 : direction D1 pas nette. En H4, prix sous la SMA 50 H4 mais remontée en cours au-dessus des SMA 50 H1 et M15 : mauvais côté pour une vente.
+- V50 (R_50) : pas de plan. D1 baissier, mais le prix (72,15) remonte depuis 67,40, au-dessus des SMA 50 H1 (70,80) et H4 (70,27) : retracement D1 en cours, mauvais côté pour une vente, et pas de zone visée plus basse avec 2 réactions.
+- V75 (R_75) : pas de plan. Prix (41 730) dans le range D1 38 200-45 200 : pas de tendance de fond nette.
+- V100 (R_100) : pas de plan. D1 baissier, mais le prix (354,6) rebondit au-dessus des SMA 50 H1 (341,7) et M15 (348,1) après le triple creux 330-332, encore loin de la zone 0,5-0,618 de l'impulsion H4 400,5 -> 330,0 (365-374) ; aucune zone plus basse avec 2 réactions pour le TP.
+- EURUSD, GBPUSD, AUDUSD, USDJPY et XAUUSD : pas de plan. Marché fermé (week-end).
+
 ## 25/12/2026 20:40 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 25/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 25/12).
 - Plans : l'achat V10 (1HZ10V-2026-12-24) a été annulé par le bot à 18:00 (Niger), sans entrée : le prix est redescendu sous le niveau d'annulation 9925,0. Aucun plan en attente ni ouvert, rien à expirer. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
