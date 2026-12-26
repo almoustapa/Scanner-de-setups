@@ -2,6 +2,16 @@
 
 Le plus récent en haut.
 
+## 26/12/2026 20:45 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 26/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 26/12).
+- Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. D1 encore haussier (au-dessus de la SMA 50 D1 9728), mais en H1 sommets descendants (10 029 -> 9983 -> 9952 -> 9927) et prix (9895) sous les SMA 50 H1 (9936) et H4 (9935) : la baisse continue vers la zone 0,5-0,618 de l'impulsion D1 (9885-9851), sans confirmation d'achat.
+- V25 (R_25) : pas de plan. D1 redevenu plutôt haussier (creux 2940 tenu, prix 3031 repassé au-dessus de la SMA 50 D1 2993), mais le prix est en pleine impulsion haussière H1/M15 depuis 2994 : pas de retracement à jouer, on attend.
+- V50 (R_50) : pas de plan. D1 baissier et prix (70,96) repassé sous la SMA 50 H1 (71,48), mais le retracement est monté à 72,85, au-delà du début de la dernière impulsion H1 (71,97) : pas de Fibonacci valable, et un stop au-dessus de 72,85 ne permet pas un RR 3 avant la zone 68,2-68,4.
+- V75 (R_75) : pas de plan. Forte baisse H1 (44 800 -> 40 780), mais en D1 le prix reste au milieu du range 38 200-45 200, sous la SMA 50 D1 depuis peu : pas de tendance de fond nette.
+- V100 (R_100) : pas de plan. D1 baissier, retracement en cours (363,2) vers la zone 0,5-0,618 de l'impulsion H4 400,5 -> 330,0 (365-374), pas encore atteinte ; prix au-dessus des SMA 50 H1 (346,6) et M15 (357,2) et aucune confirmation de vente. À surveiller.
+- EURUSD, GBPUSD, AUDUSD, USDJPY et XAUUSD : pas de plan. Marché fermé (week-end).
+
 ## 26/12/2026 12:50 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 26/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 26/12).
 - Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
