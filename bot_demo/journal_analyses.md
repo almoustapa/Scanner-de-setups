@@ -2,6 +2,16 @@
 
 Le plus récent en haut.
 
+## 26/12/2026 12:50 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 26/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 26/12).
+- Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. D1 encore haussier (au-dessus de la SMA 50 D1 9728), mais en H1 sommets descendants (10 029 -> 9983 -> 9952 -> 9918) et prix (9917) sous les SMA 50 H1 (9945) et H4 (9934) : la baisse continue, le prix approche la zone 0,5-0,618 de l'impulsion D1 9740 -> 10 029 (9885-9851) sans l'atteindre et sans aucune confirmation d'achat.
+- V25 (R_25) : pas de plan. Prix (3007) juste au-dessus de la SMA 50 D1 (2993), sommet D1 plus bas (3131 < 3158) mais creux 2940 tenu au-dessus de l'ancienne zone 2900-2980 : direction D1 pas nette. En H4, prix sous la SMA 50 H4 (3019) mais remontée au-dessus des SMA 50 H1 et M15 : mauvais côté pour une vente.
+- V50 (R_50) : pas de plan. D1 baissier, mais le prix (72,26) remonte depuis 67,40, au-dessus des SMA 50 H1 (71,06) et H4 (70,30), encore loin de la zone 0,5-0,618 de l'impulsion D1 85,69 -> 67,40 (76,5-78,7) : retracement en cours, mauvais côté pour une vente.
+- V75 (R_75) : pas de plan. Prix (41 901) collé à la SMA 50 D1 (41 797), au milieu du range D1 38 200-45 200 : pas de tendance de fond nette, malgré la forte baisse H1 depuis 44 800.
+- V100 (R_100) : pas de plan. D1 baissier, mais le prix (357,4) rebondit après le triple creux 330-332, au-dessus des SMA 50 H1 (343,1) et M15 (351,7), sous la zone 0,5-0,618 de l'impulsion H4 400,5 -> 330,0 (365-374) ; aucune zone plus basse avec 2 réactions pour le TP.
+- EURUSD, GBPUSD, AUDUSD, USDJPY et XAUUSD : pas de plan. Marché fermé (week-end).
+
 ## 26/12/2026 07:42 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 26/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 26/12).
 - Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
