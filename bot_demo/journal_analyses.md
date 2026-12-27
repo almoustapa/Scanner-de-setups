@@ -2,6 +2,16 @@
 
 Le plus récent en haut.
 
+## 27/12/2026 12:50 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 27/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 27/12).
+- Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. D1 encore haussier et prix (9854) au bas de la zone 0,5-0,618 de l'impulsion D1 9740 -> 10 029 (9885-9851), mais en H1 sommets et creux toujours descendants (9889 -> 9850) et prix sous la SMA 50 H1 (9908) : aucune confirmation d'achat par le corps.
+- V25 (R_25) : pas de plan. En D1, sommet plus bas (3131 < 3158) et creux 3016 cassé jusqu'à 2940 : prix (3013) au milieu du range 2940-3160, direction pas nette. En H1 le prix redescend vers 3004-3006 sans avoir atteint la zone 0,5-0,618 de l'impulsion 2968 -> 3045 (2998-3007) ni confirmé.
+- V50 (R_50) : pas de plan. D1 baissier et prix (70,07) sous la SMA 50 H1 (71,21), mais il tasse dans un petit range 69,57-70,60 juste au-dessus de la zone visée 67,4-68,4 : avec un stop au-dessus de 70,60, le RR 3 dépasserait la zone visée.
+- V75 (R_75) : pas de plan. Range D1 et H4 38 200-45 200 avec SMA 50 plate. Le retracement M15 est monté dans la zone 0,5-0,618 de l'impulsion 43 856 -> 40 317 (sommet 42 571), mais le prix reste au-dessus de la SMA 50 M15 (41 477) et aucune confirmation de vente par le corps ; tendance de fond pas assez nette.
+- V100 (R_100) : pas de plan. D1 baissier ; après le sommet 372,37 dans la zone 0,5-0,618 H4, la baisse est repartie et le prix (346,7) est déjà loin de l'entrée : avec un stop au-dessus de 372,4, RR 3 impossible avant le triple creux 330-332, et aucune zone plus basse avec 2 réactions pour le TP.
+- EURUSD, GBPUSD, AUDUSD, USDJPY et XAUUSD : pas de plan. Marché fermé (week-end).
+
 ## 27/12/2026 07:42 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 27/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 27/12).
 - Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
