@@ -2,6 +2,16 @@
 
 Le plus récent en haut.
 
+## 27/12/2026 20:45 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 27/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 27/12).
+- Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. D1 encore haussier et prix (9868) dans la zone 0,5-0,618 de l'impulsion D1 9740 -> 10 029, double creux H1 9850-9851, mais prix toujours sous la SMA 50 H1 (9896) et dans un petit range 9850-9890 sans cassure par le corps : aucune confirmation d'achat.
+- V25 (R_25) : pas de plan. D1 sans direction nette (range 2940-3160, prix collé à la SMA 50 D1). En H1, forte baisse depuis 3051 qui casse les creux 3004-3008 : prix (2992) en pleine impulsion, pas de retracement à jouer.
+- V50 (R_50) : pas de plan. D1 baissier, mais le prix (70,65) remonte au-dessus du petit range 69,31-70,60 et au-dessus des SMA 50 H4 et M15 : mauvais côté pour une vente, et la zone visée 67,4-68,4 reste trop proche pour un RR 3.
+- V75 (R_75) : pas de plan. Toujours au milieu du range D1 38 200-45 200 ; en H1 le prix (43 661) est en pleine impulsion haussière depuis 40 317, sans retracement.
+- V100 (R_100) : pas de plan. D1 baissier et prix (344,6) sous la SMA 50 H1 (353,5), mais le retracement de l'impulsion 372,37 -> 343,53 n'est monté qu'à 355,2 (sous le 0,5 à 357,9), et le triple creux 330-332 tout proche empêche un RR 3 ; aucune zone plus basse avec 2 réactions pour le TP.
+- EURUSD, GBPUSD, AUDUSD, USDJPY et XAUUSD : pas de plan. Marché fermé (week-end, réouverture vers 23 h heure du Niger).
+
 ## 27/12/2026 12:50 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 27/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 27/12).
 - Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
