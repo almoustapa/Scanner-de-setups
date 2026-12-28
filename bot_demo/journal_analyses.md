@@ -2,6 +2,20 @@
 
 Le plus récent en haut.
 
+## 28/12/2026 12:41 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 28/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 28/12).
+- Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. D1 encore haussier, mais en H1 le prix (9893) tourne toujours dans le petit range 9850-9908 collé à la SMA 50 H1 (9884) : aucune cassure par le corps.
+- V25 (R_25) : pas de plan. D1 sans direction nette (range 2940-3160, prix 3010 collé à la SMA 50 D1 2999) ; en H1, nouvel aller-retour 3051 -> 2970 -> 3017, prix sur la SMA 50 H1.
+- V50 (R_50) : pas de plan. D1 baissier et le retracement H1 est dans la zone 0,5-0,618 de l'impulsion 72,85 -> 69,31 (71,08-71,50, sommet 71,90), mais le prix (71,13) reste au-dessus de la SMA 50 H1 (70,65) avec des creux montants, et avec un stop au-dessus de 71,90 le RR 3 dépasserait la zone visée 67,4-68,4.
+- V75 (R_75) : pas de plan. Prix (43 210) toujours au milieu du range D1 38 200-45 200 : pas de tendance de fond nette.
+- V100 (R_100) : pas de plan. D1 baissier ; le prix a retesté le triple creux 330-332 (330,43) et rebondit à 342,9 : aucune zone plus basse avec 2 réactions pour un TP à RR 3.
+- EURUSD : pas de plan. D1 baissier, mais H1 en range 1,0664-1,0717 avec le prix (1,0678) sur la SMA 50 H1.
+- GBPUSD : pas de plan. D1 baissier, mais H1 en range 1,273-1,2823, prix (1,2772) collé à la SMA 50 H1.
+- AUDUSD : pas de plan. D1 baissier et prix (0,6499) passé sous la SMA 50 H1 (0,6506) après le sommet 0,6536, mais seul le creux 0,6375 sert de cible : avec un stop au-dessus de 0,6520, le RR 3 la dépasse.
+- USDJPY : pas de plan. D1 haussier, mais prix (162,73) en pleine impulsion haussière H1 au-dessus de 162,29 : pas de retracement.
+- XAUUSD : pas de plan. D1 baissier et prix (3598) sous la SMA 50 H1 (3617) après un sommet plus bas à 3643, mais le double creux 3568 tout proche bloque le RR 3.
+
 ## 28/12/2026 07:42 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 28/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 28/12).
 - Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
