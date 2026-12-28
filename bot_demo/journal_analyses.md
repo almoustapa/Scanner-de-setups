@@ -2,6 +2,20 @@
 
 Le plus récent en haut.
 
+## 28/12/2026 07:42 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 28/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 28/12).
+- Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. D1 encore haussier et double creux 9850-9851 dans la zone 0,5-0,618 de l'impulsion D1, mais en H1 le prix (9886) tourne dans un petit range 9850-9905 collé à la SMA 50 H1 (9886), et le H4 reste baissier (sommets descendants, prix sous la SMA 50 H4 9931) : aucune cassure par le corps. À surveiller : clôture H1 franche au-dessus de 9905.
+- V25 (R_25) : pas de plan. D1 sans direction nette (range 2940-3160, prix 3007 collé à la SMA 50 D1 2999) ; en H1, aller-retour 3051 -> 2970 -> 3017, prix sous la SMA 50 H1.
+- V50 (R_50) : pas de plan. D1 baissier, mais le prix (71,31) remonte depuis 69,31, au-dessus des SMA 50 H1 (70,78) et M15 : retracement en cours, mauvais côté pour une vente, encore loin de la zone 0,5-0,618 de l'impulsion D1.
+- V75 (R_75) : pas de plan. Prix (42 782) au milieu du range D1 38 200-45 200, à peine au-dessus de la SMA 50 D1 : pas de tendance de fond nette.
+- V100 (R_100) : pas de plan. D1 baissier, mais le prix (333,1) est revenu sur le triple creux 330-332 après une impulsion baissière depuis 355 : pas de retracement à jouer et aucune zone plus basse avec 2 réactions pour le TP.
+- EURUSD : pas de plan. D1 baissier, mais en H1 range 1,066-1,0745 avec prix (1,0702) sur la SMA 50 H1 : pas de configuration.
+- GBPUSD : pas de plan. D1 baissier, mais H1 en range 1,273-1,282, prix (1,2782) collé à la SMA 50 H1.
+- AUDUSD : pas de plan. D1 baissier ; le retracement H1 est monté à 0,6536 (dans la zone 0,5-0,618 de l'impulsion 0,6682 -> 0,6375) puis le prix est repassé sous la SMA 50 H1 (0,6499), mais la cassure est déjà faite et aucune zone plus basse avec 2 réactions ne permet de placer un TP à RR 3 (seul le creux 0,6375). À surveiller un retest.
+- USDJPY : pas de plan. D1 haussier, mais le prix (162,44) est en pleine impulsion haussière H1 au-dessus de 162,29 : pas de retracement.
+- XAUUSD : pas de plan. D1 baissier ; le retracement est monté à 3662 (0,618 de l'impulsion 3719 -> 3568) puis forte baisse jusqu'à 3586, mais le double creux 3568 tout proche bloque le RR 3 et le prix (3609) est revenu sur la SMA 50 H1.
+
 ## 27/12/2026 20:45 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 27/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 27/12).
 - Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
