@@ -2,7 +2,7 @@
 
 Le plus récent en haut.
 
-## 29/12/2026 07:50 (Niger) — analyse programmée
+## 29/12/2026 07:42 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 29/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 29/12).
 - Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
 - V10 (1HZ10V) : pas de plan. D1 encore haussier, mais en H1 nouveau creux plus bas (9828) et prix (9855) sous la SMA 50 H1 (9870) : mauvais côté pour un achat. En H4 la tendance est baissière, mais le prix est déjà dans la zone visée 9834-9857 (creux des 18/12, 21/12 et 27/12).
