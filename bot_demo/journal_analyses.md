@@ -2,6 +2,20 @@
 
 Le plus récent en haut.
 
+## 30/12/2026 20:45 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 30/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 30/12).
+- Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. D1 encore haussier, mais en H1 nouveau creux à 9769 et prix (9797) sous la SMA 50 H1 (9837) : mauvais côté pour un achat. En H4 la tendance est baissière et le M15 retrace l'impulsion 9824 -> 9769 jusqu'à la zone 0,5-0,618 (9797-9803), mais sans confirmation par le corps et le prix est déjà près de la zone visée 9740-9782 : pas de place pour un RR 3.
+- V25 (R_25) : pas de plan. D1 sans direction nette (range 2940-3160) ; le prix (2966) reste collé au creux D1 2940 et à la SMA 50 H1 (2969).
+- V50 (R_50) : pas de plan. D1 baissier (zone visée 67,4-68,2), le prix (70,18) repasse sous la SMA 50 H1 (70,81), mais il est en pleine impulsion baissière (nouveau creux M15 70,28) sans retracement.
+- V75 (R_75) : pas de plan. Prix (42 927) sous la SMA 50 H1 (43 672), mais toujours au milieu du range D1 38 200-47 500 : pas de tendance de fond nette.
+- V100 (R_100) : pas de plan. D1 baissier, le prix (308) fait de nouveaux plus bas en pleine impulsion, sans retracement, et aucune zone plus basse avec 2 réactions pour le TP.
+- EURUSD : pas de plan. D1 baissier, nouveau plus bas (1,0596) en impulsion, sans retracement ; aucune zone plus basse avec 2 réactions.
+- GBPUSD : pas de plan. D1 baissier, le prix (1,2705) casse le creux D1 1,2715 en impulsion (creux H1 1,2697), sans retracement ; aucune zone visée avec 2 réactions plus bas.
+- AUDUSD : pas de plan. D1 baissier, le prix (0,6471) passe à peine sous le bas du range H4 0,6476 (1 pip, pas de cassure franche par le corps) ; seul le creux 0,6375 sert de cible, une seule réaction.
+- USDJPY : pas de plan. D1 haussier, mais le prix (162,29) est sous la SMA 50 H1 (162,62) avec des sommets H1 descendants : mauvais côté pour un achat, aucune confirmation.
+- XAUUSD : pas de plan. D1 baissier, mais le prix (3524) est déjà dans la zone visée 3520-3551.
+
 ## 30/12/2026 12:41 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 30/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 30/12).
 - Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
