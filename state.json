@@ -1,43 +1,43 @@
 {
  "d1": {
   "EUR/USD": {
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "direction": "baissier"
   },
   "GBP/USD": {
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "direction": "neutre"
   },
   "USD/JPY": {
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "direction": "haussier"
   },
   "AUD/USD": {
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "direction": "baissier"
   },
   "NZD/USD": {
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "direction": "baissier"
   },
   "USD/CAD": {
-   "date": "2026-12-29",
-   "direction": "neutre"
+   "date": "2026-12-30",
+   "direction": "haussier"
   },
   "USD/CHF": {
-   "date": "2026-12-29",
-   "direction": "haussier"
+   "date": "2026-12-30",
+   "direction": "neutre"
   },
   "EUR/GBP": {
-   "date": "2026-12-29",
-   "direction": "haussier"
+   "date": "2026-12-30",
+   "direction": "baissier"
   },
   "EUR/JPY": {
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "direction": "baissier"
   },
   "GBP/JPY": {
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "direction": "haussier"
   }
  },
@@ -56,15 +56,22 @@
    "break_time": "2026-12-29T16:00:00+00:00",
    "retest": false
   },
-  "USD/CHF": {
+  "USD/CAD": {
    "direction": "haussier",
-   "zone_top": 0.86712,
-   "zone_bot": 0.86264,
-   "break_time": "2026-12-29T16:00:00+00:00",
+   "zone_top": 1.43918,
+   "zone_bot": 1.43362,
+   "break_time": "2026-12-29T15:00:00+00:00",
+   "retest": true
+  },
+  "EUR/GBP": {
+   "direction": "baissier",
+   "zone_top": 0.8366,
+   "zone_bot": 0.83477,
+   "break_time": "2026-12-29T04:00:00+00:00",
    "retest": true
   }
  },
- "h1_hour": "2026-12-29T22",
+ "h1_hour": "2026-12-30T02",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
@@ -399,7 +406,11 @@
   "cfg|EUR/USD|2026-12-29T16:00:00+00:00",
   "cfg|USD/CHF|2026-12-29T16:00:00+00:00",
   "rt|USD/CHF|2026-12-29T16:00:00+00:00",
-  "cfg|EUR/JPY|2026-12-29T16:00:00+00:00"
+  "cfg|EUR/JPY|2026-12-29T16:00:00+00:00",
+  "cfg|USD/CAD|2026-12-29T15:00:00+00:00",
+  "rt|USD/CAD|2026-12-29T15:00:00+00:00",
+  "cfg|EUR/GBP|2026-12-29T04:00:00+00:00",
+  "rt|EUR/GBP|2026-12-29T04:00:00+00:00"
  ],
  "summary_date": "2026-12-29"
 }
