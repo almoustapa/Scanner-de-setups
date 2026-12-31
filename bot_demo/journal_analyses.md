@@ -2,6 +2,20 @@
 
 Le plus récent en haut.
 
+## 31/12/2026 12:45 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 31/12 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 31/12).
+- Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. D1 encore haussier, mais le prix (9771) est sous la SMA 50 H1 (9818) avec des sommets descendants : mauvais côté pour un achat. En H4 la tendance est baissière, mais le prix (creux M15 9770,3) est déjà dans la zone visée 9740-9782.
+- V25 (R_25) : pas de plan. D1 sans direction nette (range 2940-3160) ; le prix (2956) est sous la SMA 50 H1 (2967) mais collé au creux D1 2940 : pas de place pour un RR 3.
+- V50 (R_50) : pas de plan. D1 baissier, mais le prix (68,13) est dans la zone visée 67,4-68,2 (creux H1 67,23 ce matin), atteinte en pleine impulsion.
+- V75 (R_75) : pas de plan. Prix (43 299) juste au-dessus de la SMA 50 H1 (43 090), toujours au milieu du range D1 38 200-47 500 : pas de tendance de fond nette.
+- V100 (R_100) : pas de plan. D1 baissier ; le retracement depuis le double creux 295,67-295,87 (prix 309,5) n'a pas atteint la zone 0,5-0,618 de l'impulsion 327,9 -> 295,67 (311,8-315,8), sans confirmation baissière, et aucune zone plus basse avec 2 réactions pour le TP.
+- EURUSD : pas de plan. D1 baissier, nouveau plus bas à 1,0555 (08h) puis rebond à 1,0591 ; le retracement n'a pas atteint la zone 0,5-0,618 et aucune zone plus basse avec 2 réactions.
+- GBPUSD : pas de plan. D1 baissier, nouveau plus bas à 1,2661 (08h) puis rebond à 1,2713, au-dessus de la SMA 50 M15 ; aucune zone visée avec 2 réactions plus bas.
+- AUDUSD : pas de plan. D1 baissier, mais le prix (0,6491) reste dans le range H4 0,6476-0,6536, collé aux SMA 50 H1 et M15, sans cassure par le corps.
+- USDJPY : pas de plan. D1 haussier, mais le prix (162,51) est collé sous la SMA 50 H1 (162,54) sans confirmation par le corps ; un stop sous 162,05 (environ 50 pips) ne donne pas un RR 3 avant la zone visée 163,8-163,9.
+- XAUUSD : pas de plan. D1 baissier, le prix (3561) repasse au-dessus de la SMA 50 H1 (3554) juste au-dessus de la zone visée 3520-3551 : mauvais côté pour une vente et pas de place pour un RR 3.
+
 ## 31/12/2026 07:42 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 31/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 31/12).
 - Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
