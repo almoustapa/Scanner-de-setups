@@ -1,43 +1,43 @@
 {
  "d1": {
   "EUR/USD": {
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "direction": "baissier"
   },
   "GBP/USD": {
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "direction": "neutre"
   },
   "USD/JPY": {
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "direction": "haussier"
   },
   "AUD/USD": {
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "direction": "baissier"
   },
   "NZD/USD": {
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "direction": "baissier"
   },
   "USD/CAD": {
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "direction": "haussier"
   },
   "USD/CHF": {
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "direction": "neutre"
   },
   "EUR/GBP": {
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "direction": "baissier"
   },
   "EUR/JPY": {
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "direction": "baissier"
   },
   "GBP/JPY": {
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "direction": "haussier"
   }
  },
@@ -51,27 +51,20 @@
   },
   "EUR/USD": {
    "direction": "baissier",
-   "zone_top": 1.06349,
-   "zone_bot": 1.06202,
-   "break_time": "2026-12-30T08:00:00+00:00",
-   "retest": true
-  },
-  "AUD/USD": {
-   "direction": "baissier",
-   "zone_top": 0.65006,
-   "zone_bot": 0.64719,
-   "break_time": "2026-12-30T16:00:00+00:00",
+   "zone_top": 1.06306,
+   "zone_bot": 1.05954,
+   "break_time": "2026-12-31T01:00:00+00:00",
    "retest": true
   },
   "NZD/USD": {
    "direction": "baissier",
-   "zone_top": 0.53801,
-   "zone_bot": 0.53554,
-   "break_time": "2026-12-30T08:00:00+00:00",
+   "zone_top": 0.53725,
+   "zone_bot": 0.5343,
+   "break_time": "2026-12-31T01:00:00+00:00",
    "retest": true
   }
  },
- "h1_hour": "2026-12-30T22",
+ "h1_hour": "2026-12-31T03",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
@@ -419,7 +412,11 @@
   "rt|EUR/USD|2026-12-30T08:00:00+00:00",
   "cfg|AUD/USD|2026-12-30T16:00:00+00:00",
   "rt|NZD/USD|2026-12-30T08:00:00+00:00",
-  "rt|AUD/USD|2026-12-30T16:00:00+00:00"
+  "rt|AUD/USD|2026-12-30T16:00:00+00:00",
+  "cfg|EUR/USD|2026-12-31T01:00:00+00:00",
+  "rt|EUR/USD|2026-12-31T01:00:00+00:00",
+  "cfg|NZD/USD|2026-12-31T01:00:00+00:00",
+  "rt|NZD/USD|2026-12-31T01:00:00+00:00"
  ],
  "summary_date": "2026-12-30"
 }
