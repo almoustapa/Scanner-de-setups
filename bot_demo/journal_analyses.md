@@ -2,6 +2,20 @@
 
 Le plus récent en haut.
 
+## 31/12/2026 07:42 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 31/12 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 31/12).
+- Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. D1 encore haussier, mais le prix (9788) est sous la SMA 50 H1 (9825) avec des sommets descendants : mauvais côté pour un achat. En H4 la tendance est baissière, mais le prix (nouveau creux M15 9774,7) est déjà dans la zone visée 9740-9782 : pas de place pour un RR 3.
+- V25 (R_25) : pas de plan. D1 sans direction nette (range 2940-3160) ; le prix (2974) oscille autour des SMA 50 H1 (2967) et M15 (2977) juste au-dessus du creux D1 2940.
+- V50 (R_50) : pas de plan. D1 baissier, mais le prix (67,66) est déjà dans la zone visée 67,4-68,2, atteinte en pleine impulsion.
+- V75 (R_75) : pas de plan. Prix (43 111) collé à la SMA 50 H1 (43 166) et toujours au milieu du range D1 38 200-47 500 : pas de tendance de fond nette.
+- V100 (R_100) : pas de plan. D1 baissier ; après le creux 295,67, le retracement (prix 304,9) n'a pas atteint la zone 0,5-0,618 de l'impulsion 327,9 -> 295,67 (311,8-315,8), et aucune zone plus basse avec 2 réactions pour le TP.
+- EURUSD : pas de plan. D1 baissier, nouveau plus bas (1,0586) en impulsion, sans retracement ; aucune zone plus basse avec 2 réactions.
+- GBPUSD : pas de plan. D1 baissier, le prix (1,2696) continue sous le creux D1 1,2715 en impulsion (creux H1 1,2687), sans retracement ; aucune zone visée avec 2 réactions plus bas.
+- AUDUSD : pas de plan. D1 baissier, mais le prix (0,6493) est revenu dans le range H4 0,6476-0,6536, au-dessus des SMA 50 H1 et M15 : mauvais côté pour une vente.
+- USDJPY : pas de plan. D1 haussier, mais le prix (162,41) reste sous la SMA 50 H1 (162,56) avec des sommets H1 descendants ; en M15, collé à la SMA 50 sans confirmation par le corps.
+- XAUUSD : pas de plan. D1 baissier, mais forte bougie haussière H1 (3509 -> 3569) depuis la zone visée 3520-3551 ; le prix repasse au-dessus des SMA 50 H1 (3559) et M15 (3539) : mauvais côté pour une vente, aucune confirmation baissière.
+
 ## 30/12/2026 20:45 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 30/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 30/12).
 - Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
