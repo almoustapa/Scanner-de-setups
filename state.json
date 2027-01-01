@@ -1,43 +1,43 @@
 {
  "d1": {
   "EUR/USD": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "direction": "baissier"
   },
   "GBP/USD": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "direction": "neutre"
   },
   "USD/JPY": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "direction": "haussier"
   },
   "AUD/USD": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "direction": "baissier"
   },
   "NZD/USD": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "direction": "baissier"
   },
   "USD/CAD": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "direction": "haussier"
   },
   "USD/CHF": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "direction": "neutre"
   },
   "EUR/GBP": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "direction": "baissier"
   },
   "EUR/JPY": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "direction": "baissier"
   },
   "GBP/JPY": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "direction": "haussier"
   }
  },
@@ -68,7 +68,7 @@
    "zone_top": 162.58165,
    "zone_bot": 162.29889,
    "break_time": "2026-12-31T13:00:00+00:00",
-   "retest": false
+   "retest": true
   },
   "USD/CAD": {
    "direction": "haussier",
@@ -78,7 +78,7 @@
    "retest": true
   }
  },
- "h1_hour": "2026-12-31T19",
+ "h1_hour": "2027-01-01T00",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
@@ -436,7 +436,8 @@
   "cfg|USD/JPY|2026-12-31T13:00:00+00:00",
   "cfg|USD/CAD|2026-12-31T16:00:00+00:00",
   "rt|USD/CAD|2026-12-31T16:00:00+00:00",
-  "cf|USD/CAD|2026-12-31T18:45:00+00:00"
+  "cf|USD/CAD|2026-12-31T18:45:00+00:00",
+  "rt|USD/JPY|2026-12-31T13:00:00+00:00"
  ],
  "summary_date": "2026-12-31"
 }
