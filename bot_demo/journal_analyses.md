@@ -2,6 +2,16 @@
 
 Le plus récent en haut.
 
+## 01/01/2027 07:45 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 01/01 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 01/01).
+- Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. La baisse H4 a cassé le creux D1 9740 (plus bas 9716,8) : le prix (9744,5) est dans la zone visée 9717-9782 ; en H1 le rebond n'atteint pas encore la zone 0,5-0,618 (9753-9762) de l'impulsion 9789,8 -> 9716,8.
+- V25 (R_25) : pas de plan. Le creux 2938-2940 (2 réactions) a été cassé (plus bas 2923,7) et le prix le reteste par en dessous ; mais la clôture D1 n'est pas encore confirmée et, avec un stop au-dessus des mèches du retest (2946), la zone visée 2894-2900 ne laisse qu'un RR d'environ 1,6.
+- V50 (R_50) : pas de plan. D1 baissier, mais le prix (67,41) est dans la zone visée 67,4-68,2 ; le rebond M15 depuis 66,15 reste loin de la zone 0,5-0,618 H1 (vers 69,2).
+- V75 (R_75) : pas de plan. Chute nocturne à 40 403 puis rebond à 41 405, toujours au milieu du range D1 38 200-47 500 : pas de tendance de fond nette.
+- V100 (R_100) : pas de plan. D1 baissier ; le retracement a de nouveau touché 311,75 (0,5 = 311,8) sans dépassement ni réintégration, le prix (304,6) est déjà redescendu, et aucune zone plus basse avec 2 réactions pour le TP.
+- EURUSD, GBPUSD, AUDUSD, USDJPY, XAUUSD : pas de plan. 1er janvier, marché Forex et or fermé (dernières bougies du 31/12 à 21:45 UTC).
+
 ## 31/12/2026 20:45 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 31/12 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 31/12).
 - Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
