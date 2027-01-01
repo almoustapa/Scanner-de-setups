@@ -42,20 +42,6 @@
   }
  },
  "setups": {
-  "EUR/USD": {
-   "direction": "baissier",
-   "zone_top": 1.06306,
-   "zone_bot": 1.05954,
-   "break_time": "2026-12-31T01:00:00+00:00",
-   "retest": true
-  },
-  "NZD/USD": {
-   "direction": "baissier",
-   "zone_top": 0.53725,
-   "zone_bot": 0.5343,
-   "break_time": "2026-12-31T01:00:00+00:00",
-   "retest": true
-  },
   "EUR/GBP": {
    "direction": "baissier",
    "zone_top": 0.83512,
@@ -78,7 +64,7 @@
    "retest": true
   }
  },
- "h1_hour": "2027-01-01T00",
+ "h1_hour": "2027-01-01T07",
  "sent": [
   "cfg|EUR/GBP|2026-10-22T07:00:00+00:00",
   "rt|EUR/GBP|2026-10-22T07:00:00+00:00",
@@ -439,5 +425,5 @@
   "cf|USD/CAD|2026-12-31T18:45:00+00:00",
   "rt|USD/JPY|2026-12-31T13:00:00+00:00"
  ],
- "summary_date": "2026-12-31"
+ "summary_date": "2027-01-01"
 }
