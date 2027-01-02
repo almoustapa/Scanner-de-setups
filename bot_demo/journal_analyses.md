@@ -2,6 +2,16 @@
 
 Le plus récent en haut.
 
+## 02/01/2027 12:45 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 02/01 à 12:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 02/01).
+- Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. D1 haussier mais creux du 13/12 (9740) cassé et prix collé à la SMA 50 D1 ; H4 baissier avec le prix (9732) déjà dans la zone visée 9717-9782 ; M15 en range 9717-9774 : pas de direction exploitable ni de place pour un RR 3.
+- V25 (R_25) : pas de plan. D1 et H4 baissiers, mais le H1 et le M15 oscillent en range 2923-2970 autour de leurs SMA 50 (prix 2948) ; avec un stop au-dessus de 2969,69, la zone visée 2894-2900 ne laisse qu'un RR d'environ 2,2.
+- V50 (R_50) : pas de plan. D1 baissier mais prix (71,49) en haut du range 66-72,9, au-dessus des SMA 50 H1 et H4, poussée H1 haussière 66,15 -> 72,29 : aucun retracement baissier à vendre, et pas d'achat contre le D1.
+- V75 (R_75) : pas de plan. Prix (41 769) toujours au milieu du range D1 38 200-47 500 : pas de tendance de fond nette.
+- V100 (R_100) : pas de plan, à surveiller. D1 et H4 baissiers ; le prix (325,3) est dans la zone 0,5-0,618 (321,5-327,5) de l'impulsion mère H1 347,24 -> 295,67, sur l'ancienne zone de réaction 326-328, mais il reste au-dessus de la SMA 50 H1 (311,8) et le M15 fait encore des creux montants : aucune confirmation baissière par le corps. Un plan de vente sera possible si la SMA 50 passe au-dessus du prix avec une cassure franche.
+- EURUSD, GBPUSD, AUDUSD, USDJPY, XAUUSD : pas de plan. Samedi, marché Forex et or fermé.
+
 ## 02/01/2027 07:45 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 02/01 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 02/01).
 - Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
