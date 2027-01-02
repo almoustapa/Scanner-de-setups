@@ -2,6 +2,16 @@
 
 Le plus récent en haut.
 
+## 02/01/2027 07:45 (Niger) — analyse programmée
+- Export des données relancé sur GitHub : réussi (données du 02/01 à 07:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 02/01).
+- Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
+- V10 (1HZ10V) : pas de plan. Le prix (9750,7) reste dans la zone visée 9717-9782, collé à la SMA 50 H1 (9751,9) : range sans direction ni place pour un RR 3.
+- V25 (R_25) : pas de plan. D1 et H4 baissiers ; le rebond a dépassé le 0,618 (2967,4) de l'impulsion 2994,51 -> 2923,67 jusqu'à 2969,69 puis est retombé sous la SMA 50 H1 (2945,8), mais avec un stop au-dessus de 2969,69 la zone visée 2894-2900 ne laisse qu'un RR d'environ 1,9.
+- V50 (R_50) : pas de plan. La poussée haussière a effacé toute l'impulsion baissière 72,06 -> 66,15 (plus haut 72,11) ; prix (71,45) au-dessus des SMA 50 H1 et H4 : plus de retracement exploitable pour une vente, et D1 toujours baissier donc pas d'achat.
+- V75 (R_75) : pas de plan. Prix (41 996) toujours au milieu du range D1 38 200-47 500 : pas de tendance de fond nette.
+- V100 (R_100) : pas de plan. D1 baissier, mais la poussée H1 (326,3) dépasse le 0,786 (321,0) de l'impulsion 327,9 -> 295,67, au-dessus de la SMA 50 H1 (310,1) : aucune réintégration ni confirmation baissière ; sur l'impulsion plus large 372,37 -> 295,67 la zone 0,5-0,618 (334-343) n'est pas encore atteinte. On attend.
+- EURUSD, GBPUSD, AUDUSD, USDJPY, XAUUSD : pas de plan. Samedi, marché Forex et or fermé (dernières bougies du 31/12 à 21:45 UTC).
+
 ## 01/01/2027 20:45 (Niger) — analyse programmée
 - Export des données relancé sur GitHub : réussi (données du 01/01 à 20:41). Journée non bloquée (`etat_bot.json` sans entrée pour le 01/01).
 - Plans : aucun plan en attente ni ouvert, rien à expirer ni à annuler. Aucun plan ajouté. Combinaisons D1 -> H1 puis H4 -> M15 vérifiées.
